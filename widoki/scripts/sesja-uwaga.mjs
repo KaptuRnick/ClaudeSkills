@@ -1,5 +1,5 @@
 // Zakładki strony sesji, w których jest coś do sprawdzenia, świecą na czerwono (Andrzej 2026-12-03, stała zasada):
-// „Do sprawdzenia” z co najmniej jedną kartą punktu, plan bez pieczęci zatwierdzenia (nowszy niż ostatni zatwierdzony
+// „Do sprawdzenia” z co najmniej jedną kartą punktu, plan bez pieczęci zatwierdzenia (nie starszy niż ostatni zatwierdzony
 // plan tej zakładki; starsze niezatwierdzone to archiwum) i każdy widok z <meta name="widoki-uwaga" content="…">
 // (raport z pytaniami albo decyzjami do podjęcia; treść to krótki powód, pokazywany w podpowiedzi zakładki).
 import { basename } from 'node:path';
@@ -14,7 +14,7 @@ export function powodUwagi(html, plik, plany) {
   if (/<article class="karta[^"]*" id="punkt-/.test(html)) return 'punkty do sprawdzenia';
   if (!/^\d{4}-\d{2}-\d{2}/.test(basename(plik)) || !plik.includes('/plans/') || zatwierdzony(html)) return null;
   const ostatniZatwierdzony = plany.filter((p) => zatwierdzony(p.html)).map((p) => dataPliku(p.plik)).sort().at(-1) ?? '';
-  return dataPliku(plik) > ostatniZatwierdzony ? 'plan do akceptacji' : null;
+  return dataPliku(plik) >= ostatniZatwierdzony ? 'plan do akceptacji' : null; // ten sam dzień też: plany z jednej sesji
 }
 
 export const STYL_UWAGI = `nav.sesja-zakladki button.uwaga{background:#c62828;color:#fff;font-weight:600}
