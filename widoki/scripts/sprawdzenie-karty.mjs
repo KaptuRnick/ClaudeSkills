@@ -36,7 +36,15 @@ function kartaUkryta(p) {
 export function kartyHtml(lista, kat) {
   const adres = lista.adres ? `<p class="adres"><a href="${esc(lista.adres)}" target="_blank" rel="noopener">${esc(lista.adres)}</a></p>` : '';
   const pods = lista.podsumowanie ? `<p class="pods">${inline(lista.podsumowanie)}</p>` : '';
-  const karty = (lista.punkty ?? []).map((p) => (p.ukryta ? kartaUkryta(p) : kartaUi(p, kat))).join('\n');
+  // Punkt z opisem zmiany (`zmiana`), a bez `wynik`, to zmiana ukryta także bez flagi `ukryta` (2026-12-03: karta z pustym
+  // „Ma być:” była bez sensu). Karta bez żadnego opisu dostaje czerwone ostrzeżenie, a generator wypisuje je na stderr.
+  const ukryta = (p) => p.ukryta || (p.zmiana && !p.wynik);
+  const bezOpisu = (lista.punkty ?? []).filter((p) => (ukryta(p) ? !(p.zmiana || p.jak || p.regula) : !p.wynik)).map((p) => p.nr);
+  if (bezOpisu.length) console.error(`widoki: punkty bez opisu (dodaj "wynik", a dla ukrytej "zmiana", "jak", "regula"): ${bezOpisu.join(', ')}`);
+  const karty = (lista.punkty ?? []).map((p) => {
+    const k = ukryta(p) ? kartaUkryta(p) : kartaUi(p, kat);
+    return bezOpisu.includes(p.nr) ? k.replace('</header>', '</header><p class="brak-opisu">Brak opisu, co ma być: punkt do uzupełnienia przez agenta.</p>') : k;
+  }).join('\n');
   // Decyzje nad kartami: nie mogą zginąć pod listą punktów (Andrzej 2026-11-23).
   return `<h1>Do sprawdzenia</h1>${adres}${pods}${decyzjeHtml(lista.decyzje)}<div class="karty">${karty}</div>`;
 }

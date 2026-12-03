@@ -6,6 +6,7 @@ export const STYL = `
 h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 8px}.adres{margin:0 0 6px}.pods{color:var(--mute);margin:0 0 18px}
 a{color:#b5552f}code{font:13.5px ui-monospace,monospace;background:#efe9df;padding:0 4px;border-radius:3px}
 .karty{display:grid;gap:18px}
+.brak-opisu{margin:0;padding:8px 14px;background:#fdecea;color:#c62828;font-weight:600}
 .karta{background:#fff;border:1px solid var(--oat);border-radius:12px;overflow:hidden}
 .karta header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--oat)}
 .karta .nr{flex:none;width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;display:grid;place-items:center}
