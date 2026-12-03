@@ -59,7 +59,7 @@ export function skladajWidok(html, i) {
   const ids = new Set([...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   const klasa = b && /\sclass="([^"]*)"/.exec(b[1]);
   const { glob, reszta } = wyjmijGlobalne(style);
-  const js = skrypty.map((s) => s.replace(/window\.lavish\?\.setDocumentMeta\?\.\([\s\S]*?\)\s*;?/g, ''))
+  const js = skrypty.map((s) => s.replace(/window\.lavish\?\.setDocumentMeta\?\.\(\{[\s\S]*?\}\)\s*;?/g, ''))
     .map((s) => `(function(document){\n${s}\n})(widokDokument(${i}));`).join('\n');
   return {
     glowa: [...linki, ...zrodla].join('\n'),

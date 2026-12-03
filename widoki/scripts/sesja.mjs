@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { stylKomentarzy } from './sesja-komentarze.mjs';
 import { etykietaPlanu } from './sesja-plany.mjs';
+import { powodUwagi, STYL_UWAGI } from './sesja-uwaga.mjs';
 import { skladajWidok, SKRYPT_ZAKRESU } from './sesja-widok.mjs';
 
 const args = process.argv.slice(2);
@@ -21,10 +22,14 @@ if (!out || !tabs.length) { console.error('Użycie: sesja.mjs <out.html> --tab "
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 let k = 0;
-const zakladki = tabs.map(([n, f]) => ({ n, widoki: f.split(',').filter(Boolean).map((plik) => {
-  const html = readFileSync(plik, 'utf8');
-  return { etykieta: etykietaPlanu(html, plik), ...skladajWidok(html, k++) };
-}) }));
+const zakladki = tabs.map(([n, f]) => {
+  const pliki = f.split(',').filter(Boolean).map((plik) => ({ plik, html: readFileSync(plik, 'utf8') }));
+  const widoki = pliki.map(({ plik, html }) => {
+    const uwaga = powodUwagi(html, plik, pliki);
+    return { uwaga, etykieta: `${uwaga ? '● ' : ''}${etykietaPlanu(html, plik)}`, ...skladajWidok(html, k++) };
+  });
+  return { n, widoki, uwaga: widoki.map((w) => w.uwaga).filter(Boolean) };
+});
 const panels = zakladki.flatMap((z) => z.widoki);
 const glowa = [...new Set(panels.flatMap((p) => p.glowa.split('\n')).filter(Boolean))].join('\n');
 const widok = (p, i, ukryty) => `<div data-widok="${i}"${p.klasa ? ` class="${esc(p.klasa)}"` : ''}${ukryty ? ' hidden' : ''}>\n${p.body}\n</div>`;
@@ -45,6 +50,7 @@ nav.sesja-zakladki b{color:#FAF9F5;margin-right:14px;font-size:14px}
 nav.sesja-zakladki button{font:inherit;font-size:14px;color:#cfcac0;background:none;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
 nav.sesja-zakladki button:hover{background:#2b2a27}
 nav.sesja-zakladki button[aria-selected=true]{background:#D97757;color:#fff;font-weight:600}
+${STYL_UWAGI}
 section[data-zakladka]{display:block;min-height:calc(100vh - 48px)}
 section[data-zakladka][hidden],div[data-widok][hidden]{display:none!important}
 .sesja-wybor{position:sticky;top:48px;z-index:999;padding:8px 14px;background:#2b2a27;font:14px system-ui,sans-serif}
@@ -58,7 +64,7 @@ ${panels.map((p) => `<style>\n${p.css}\n</style>`).join('\n')}
 ${stylKomentarzy(dirname(resolve(out)))}
 </style>
 </head><body>
-<nav class="sesja-zakladki" role="tablist"><b>${esc(title)}</b>${zakladki.map((z, i) => `<button role="tab" data-i="${i}" aria-selected="false">${esc(z.n)}</button>`).join('')}</nav>
+<nav class="sesja-zakladki" role="tablist"><b>${esc(title)}</b>${zakladki.map((z, i) => `<button role="tab" data-i="${i}" aria-selected="false"${z.uwaga.length ? ` class="uwaga" title="${esc([...new Set(z.uwaga)].join(', '))}"` : ''}>${esc(z.n)}</button>`).join('')}</nav>
 ${tresc}
 <script>
 ${SKRYPT_ZAKRESU}
