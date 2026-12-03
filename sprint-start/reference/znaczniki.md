@@ -25,8 +25,8 @@ Wdrażany raz na projekt (pierwsze zadanie sprintu albo wpis w backlogu), opisan
 - `kod` — numer z backlogu (kilka wpisów na jeden kod: `#42a`, `#42b`). `widok` — identyfikator widoku albo okienka.
 - `rodzaj`: `ui` (widać w interfejsie → obwódka) | `ukryta` (mechanika, wzór, logika, API, walidacja → panel niżej).
 - `naProdukcji` — czy element działa dziś na produkcji (ustawia tylko `end-session`).
-- `wkrotce` (Andrzej 2026-12-03, twarde) — `true` przy elemencie, który zapowiada coś, co jeszcze nie działa (kafelek
-  „wkrótce”, karta „Wkrótce”, zapowiedź integracji). Taki element **nigdy nie wychodzi na produkcję**: koniec sesji go
+- `wkrotce` (Andrzej 2026-12-03, twarde) — `true` przy elemencie, który zapowiada coś, co jeszcze nie działa. Dotyczy
+  **wszystkiego**: kafelków, widoków, zakładek, kart, przycisków i sekcji „Wkrótce” (zapowiedzi integracji, funkcji, paneli). Taki element **nigdy nie wychodzi na produkcję**: koniec sesji go
   nie wydaje także z `prod-go`, zostaje na teście (status `prod-go` znaczy tylko „wygląd zaakceptowany”). Kod pokazuje
   go wyłącznie przy włączonym przełączniku, więc na produkcji nie ma po nim śladu. Gdy funkcja zaczyna działać, działający
   element dostaje własny wpis bez `wkrotce`, a zapowiedź znika z kodu. Zapowiedź nie zastępuje funkcji: lokal na produkcji
