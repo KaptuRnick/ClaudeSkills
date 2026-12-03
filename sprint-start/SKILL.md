@@ -116,6 +116,9 @@ odpowiedzi jest błędem skilla. Jeśli cel podał już w poleceniu, tabela i ta
    Zmiany niewidoczne (`ukryta`) checkpoint oznacza `prod-go` sam, bez „ok” (decyzja Andrzeja 2026-11-21), chyba że
    Andrzej wprost da im nogo albo uwagę.
 8. `prod-nogo` nie znika z testu: przechodzi na kolejne sesje z czerwoną obwódką, aż checkpoint da `prod-go`.
+   **Zapowiedzi „wkrótce” tylko na teście (Andrzej 2026-12-03):** element, który zapowiada niedziałającą funkcję, ma w
+   rejestrze `wkrotce: true`, pokazuje się wyłącznie przy włączonym przełączniku i nigdy nie idzie na produkcję
+   (`reference/znaczniki.md`).
 9. **Wszystko ok i brak uwag ⇒ checkpoint (Andrzej 2026-11-23).** Gdy każdy punkt bieżącej listy „Do sprawdzenia” ma „ok”
    (albo „tak ma działać”) i nie ma żadnej uwagi — ani przy punktach, ani w polu „Dodatkowe uwagi” widoku — od razu, bez pytania,
    uruchom `sprint-checkpoint`, a po nim od razu następny krok zatwierdzonego planu (checkpoint to zapis postępu, nie przerwa

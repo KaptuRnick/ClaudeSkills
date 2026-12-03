@@ -46,13 +46,13 @@ sesji**: tagi i bazy działają bez zmian. Na końcu zaproponuj poprawkę słown
 sesji albo zmiany bez wpisu w rejestrze → najpierw przeprowadź checkpoint (`sprint-checkpoint`), potem wróć. Cudze
 zmiany → nie wciągaj, zgłoś.
 
-**2. Plan wydania** z rejestru, trzy listy: **wchodzi** (`prod-go`), **wycofane** (`prod-nogo` z `naProdukcji: true`),
+**2. Plan wydania** z rejestru, trzy listy: **wchodzi** (`prod-go` bez `wkrotce: true`; zapowiedzi „wkrótce” nigdy nie wychodzą na produkcję, `../sprint-start/reference/znaczniki.md`), **wycofane** (`prod-nogo` z `naProdukcji: true`),
 **czeka** (`prod-nogo`, nigdy niewydane). Pokaż i jedź dalej bez pytania — statusy to decyzje Andrzeja z checkpointów.
 Pytaj tylko o: wpisy „bez przełącznika” (migracja, dane), wycofanie elementu bez przełącznika (potrzebny rewert), zmiany
 odłożone przez zasady danych testu. Brak sekcji **Znaczniki** (mechanizmu nie ma) → nie da się wydać części: zapytaj
 „wydać wszystko czy nic?”, przy `nogo` w planie ostrzeż.
 
-**3.** Rejestr: `prod-go` → `prod` + `naProdukcji: true` + `wydane: <data>`; wycofane → `naProdukcji: false` (status
+**3.** Rejestr: `prod-go` (bez `wkrotce`) → `prod` + `naProdukcji: true` + `wydane: <data>`; wycofane → `naProdukcji: false` (status
 `prod-nogo` zostaje). `prod-nogo` **nie usuwaj** z rejestru ani z testu. Przełączników nie usuwaj (tylko na wyraźne
 polecenie). Potem podbij wersję komendą z kontraktu (jeśli jest).
 
