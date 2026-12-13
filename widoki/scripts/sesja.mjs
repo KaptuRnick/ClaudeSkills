@@ -38,13 +38,15 @@ const tresc = zakladki.map((z, n) => {
   const od = nr; nr += z.widoki.length;
   const wybor = z.widoki.length > 1 ? `<div class="sesja-wybor"><select data-wybor="${n}" aria-label="${esc(z.n)}">${z.widoki.map((p, j) => `<option value="${od + j}">${esc(p.etykieta)}</option>`).join('')}</select></div>` : '';
   return `<section data-zakladka="${n}" aria-label="${esc(z.n)}" hidden>${wybor}\n${z.widoki.map((p, j) => widok(p, od + j, j > 0)).join('\n')}\n</section>`;
-}).join('\n');
+}).join('\n').replace(/<form\b(?![^>]*autocomplete)/gi, '<form autocomplete="off"');   // bez przywracania starych wyborów po F5
+// Widok z formularzem → jeden pasek „Wyślij wszystko” na dole strony (Andrzej 2026-12-11, assets/wyslij-wszystko.html).
+const pasek = /<form\b/i.test(tresc) ? readFileSync(new URL('../assets/wyslij-wszystko.html', import.meta.url), 'utf8') : '';
 const html = `<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 ${glowa}
 <style>
-html,body{margin:0}
+html,body{margin:0;background:#FAF9F5;color:#141413}
 nav.sesja-zakladki{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:4px;padding:8px 14px;background:#141413;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.sesja-zakladki b{color:#FAF9F5;margin-right:14px;font-size:14px}
 nav.sesja-zakladki button{font:inherit;font-size:14px;color:#cfcac0;background:none;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
@@ -79,7 +81,7 @@ for(const s of Array.isArray(m.selectors)?m.selectors:[]){try{document.querySele
 const h=decodeURIComponent(location.hash.slice(1)),k=bs.findIndex(b=>b.textContent===h);show(k>=0?k:0);
 ${panels.map((p) => p.js).join('\n')}
 window.lavish?.setDocumentMeta?.({title:${JSON.stringify(title)}});
-</script></body></html>`;
+</script>${pasek}</body></html>`;
 mkdirSync(dirname(resolve(out)), { recursive: true });
 writeFileSync(out, html);
 console.log(`OK ${out}: ${panels.length} zakładek (${panels.map((p) => p.n).join(', ')})`);

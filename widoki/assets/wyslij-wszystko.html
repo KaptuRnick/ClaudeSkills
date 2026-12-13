@@ -1,0 +1,32 @@
+<!-- „Wyślij wszystko” strony sesji (Andrzej 2026-12-11: jeden przycisk na dole, niezależny od zakładek; lecą oznaczenia i komentarze Lavisha).
+     Skill widoki: sesja.mjs wstawia ten plik przed </body>, gdy któryś widok strony sesji ma formularz. Każdy formularz zakładki na submit kolejkuje swoją wiadomość (window.lavish.queuePrompt),
+     tylko gdy ma coś nowego. Przycisk wywołuje wszystkie formularze, wstrzymuje ich własne wysyłki (formularz „Pytania” ze skilla woła ją sam)
+     i wysyła kolejkę raz, razem z komentarzami z Lavisha. Przyciski wysyłki w zakładkach są ukryte. -->
+<style>
+:root{--ww-tlo:#FAF9F5;--ww-ramka:#E3DACC;--ww-akcent:#D97757;--ww-na-akcencie:#FFFFFF;--ww-cichy:#6b675f;--ww-font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:76px}
+#wyslij-wszystko{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:flex-end;
+  padding:10px 24px;background:var(--ww-tlo);border-top:2px solid var(--ww-ramka);font:14px/1.4 var(--ww-font)}
+#wyslij-wszystko button{font:600 15px var(--ww-font);padding:10px 22px;border:0;border-radius:8px;background:var(--ww-akcent);color:var(--ww-na-akcencie);cursor:pointer}
+#wyslij-wszystko [role=status]{color:var(--ww-cichy)}
+[data-widok] form button[type=submit]{display:none}
+</style>
+<div id="wyslij-wszystko"><span role="status">Jeden przycisk dla wszystkich zakładek: wybory, potwierdzenia „OK”, uwagi i komentarze z Lavisha.</span>
+<button type="button">Wyślij wszystko</button></div>
+<script>
+(() => {
+  const pasek = document.getElementById('wyslij-wszystko'), s = pasek.querySelector('[role=status]');
+  pasek.querySelector('button').addEventListener('click', () => {
+    const L = window.lavish;
+    if (!L?.queuePrompt) { s.textContent = 'Wysyłka działa tylko w Lavishu.'; return; }
+    const { queuePrompt: kolejkuj, sendQueuedPrompts: wyslij } = L, co = [];
+    L.queuePrompt = (tekst, opcje) => { co.push(opcje?.text ?? opcje?.tag ?? 'odpowiedź'); kolejkuj.call(L, tekst, opcje); };
+    L.sendQueuedPrompts = () => {};
+    // Sztuczne zdarzenie submit: handlery zakładek działają, a strona się nie przeładowuje.
+    try { for (const f of document.querySelectorAll('[data-widok] form')) f.dispatchEvent(new Event('submit', { cancelable: true })); }
+    finally { L.queuePrompt = kolejkuj; L.sendQueuedPrompts = wyslij; }
+    wyslij?.call(L);
+    s.textContent = 'Wysłane: ' + (co.length ? co.join(', ') : 'tylko komentarze z Lavisha (zakładki bez zmian)') + '.';
+  });
+})();
+</script>

@@ -1,0 +1,10 @@
+/* Skill widoki: sekcja „Potwierdzone” (potwierdzone.js), zwinięte wiersze już ustawione i przycisk „OK” przy każdym wierszu.
+   Reguły .karta/.dec/.para/.karty to układ zakładek aplikacji Ideo (ideo-app); inne widoki dokładają własne. */
+details.potw{margin:14px 0 4px;border:1px dashed #c5d3b0;border-radius:10px;background:#f7faf3;padding:2px 12px 8px;grid-column:1/-1}
+details.potw>summary{cursor:pointer;font-weight:600;color:#3f5229;padding:6px 0}
+table.potw-l{width:100%;border-collapse:collapse;background:#fff}
+.potw-ok{font:600 12px system-ui,sans-serif;border:1px solid #c5d3b0;background:#e3ebd8;color:#3f5229;border-radius:99px;padding:2px 12px;cursor:pointer;align-self:center;white-space:nowrap}
+details.potw .potw-ok{display:none}
+.karta,.dec{position:relative}.karta>.potw-ok,.dec>.potw-ok{position:absolute;top:10px;right:12px}
+.para{grid-template-columns:300px 1fr auto}
+.karty>details.potw>.potw-l{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}
