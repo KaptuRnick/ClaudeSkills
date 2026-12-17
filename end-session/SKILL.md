@@ -2,7 +2,8 @@
 name: end-session
 description: >
   Koniec sesji sprintu w DOWOLNYM repo: wydanie na produkcję. Use when user writes "/end-session", "koniec sesji",
-  "kończymy sesję", "zamykamy sesję", "wydaj na produkcję", "zrób build", "buduj". Według kontraktu SPRINT.md: elementy
+  "kończymy sesję", "zamykamy sesję", "wydaj na produkcję". Nie na samo „zrób build” ani „buduj”: build to nie wydanie
+  (Andrzej 2026-12-17). Według kontraktu SPRINT.md: elementy
   prod-go włącza na produkcji (status prod, znika znacznik i obwódka), prod-nogo wyłącza i wycofuje z produkcji, jeśli tam
   były (na teście zostają z czerwonymi znacznikami na kolejne sesje); podbija wersję, przechodzi bramy jakości w pętli,
   buduje, dostarcza artefakt z notatkami, zamraża kod, aktualizuje backlog, changelog, dziennik i dokumentację, commituje
@@ -28,7 +29,7 @@ sesji**: tagi i bazy działają bez zmian. Na końcu zaproponuj poprawkę słown
 ## Lista kontrolna — skopiuj do odpowiedzi i odhaczaj
 ```
 - [ ] 1. Kontrakt przeczytany; ostatni checkpoint obejmuje wszystko (albo: najpierw checkpoint)
-- [ ] 2. Plan wydania: wchodzi (go) / wycofane (nogo na produkcji) / czeka (nogo)
+- [ ] 2. Plan wydania: wchodzi (go) / wycofane (nogo na produkcji) / czeka (nogo); podgląd „jak na produkcji”; „tak” Andrzeja
 - [ ] 3. Rejestr: go → prod, naProdukcji ustawione; wersja podbita
 - [ ] 4. Bramy jakości zielone (blokujące) / dług zarejestrowany (nieblokujące)
 - [ ] 5. Build + weryfikacja artefaktu (albo: bez buildu)
@@ -36,10 +37,10 @@ sesji**: tagi i bazy działają bez zmian. Na końcu zaproponuj poprawkę słown
 - [ ] 7. Backlog: wydane usunięte, nowe dopisane
 - [ ] 8. Dokumentacja zgodna z kodem i decyzjami + changelog + dziennik / pamięć
 - [ ] 8a. Makieta (czysty HTML, bez JS) wygenerowana z kodu wydania na wzorcu i dodana do commita (albo: zbudowana od zera, albo: brak UI)
-- [ ] 9. Commit + tag + push / wdrożenie wg kontraktu i weryfikacja produkcji (makieta w commicie)
+- [ ] 9. Commit + tag + push / wdrożenie wg kontraktu i weryfikacja produkcji (makieta w commicie; nie przeszła → plan powrotu)
 - [ ] 9b. Czynności po wdrożeniu z kontraktu (np. zgłoszenia wydanych wpisów → „Wdrożone”; albo: brak)
 - [ ] 10. Rejestr wgrany na test (zielone obwódki znikają, czerwone zostają)
-- [ ] 11. Domknięcie: podsumowanie + pełna tabela backlogu
+- [ ] 11. Domknięcie: podsumowanie + przełączniki do sprzątnięcia + pełna tabela backlogu
 ```
 
 **1.** Przeczytaj `SPRINT.md` w całości; ustal bazę (poprzednie wydanie wg sekcji **Wersja**). Niezatwierdzone zmiany
@@ -47,10 +48,13 @@ sesji albo zmiany bez wpisu w rejestrze → najpierw przeprowadź checkpoint (`s
 zmiany → nie wciągaj, zgłoś.
 
 **2. Plan wydania** z rejestru, trzy listy: **wchodzi** (`prod-go` bez `wkrotce: true`; zapowiedzi „wkrótce” nigdy nie wychodzą na produkcję, `../sprint-start/reference/znaczniki.md`), **wycofane** (`prod-nogo` z `naProdukcji: true`),
-**czeka** (`prod-nogo`, nigdy niewydane). Pokaż i jedź dalej bez pytania — statusy to decyzje Andrzeja z checkpointów.
-Pytaj tylko o: wpisy „bez przełącznika” (migracja, dane), wycofanie elementu bez przełącznika (potrzebny rewert), zmiany
-odłożone przez zasady danych testu. Brak sekcji **Znaczniki** (mechanizmu nie ma) → nie da się wydać części: zapytaj
-„wydać wszystko czy nic?”, przy `nogo` w planie ostrzeż.
+**czeka** (`prod-nogo`, nigdy niewydane). Dołóż link do **podglądu „jak na produkcji”** (test z włączonymi tylko `prod`
+i planowanymi `prod-go`, `../sprint-start/reference/znaczniki.md` → Podgląd produkcji), żeby Andrzej przeklikał dokładnie
+to, co wyjdzie; projekt bez podglądu → powiedz to i dopisz wpis do backlogu. Potem **jedno** pytanie i czekaj
+(Andrzej 2026-12-17): „Wydaję: N wchodzi, M wycofanych. Lecimy? (tak / nie)”. W tym samym pytaniu: wpisy „bez
+przełącznika” (migracja, dane), wycofanie elementu bez przełącznika (potrzebny rewert), zmiany odłożone przez zasady
+danych testu. Brak sekcji **Znaczniki** (mechanizmu nie ma) → nie da się wydać części: pytanie brzmi „wydać wszystko
+czy nic?”, przy `nogo` w planie z ostrzeżeniem. Bez „tak” → stop; nic jeszcze nie zmieniono.
 
 **3.** Rejestr: `prod-go` (bez `wkrotce`) → `prod` + `naProdukcji: true` + `wydane: <data>`; wycofane → `naProdukcji: false` (status
 `prod-nogo` zostaje). `prod-nogo` **nie usuwaj** z rejestru ani z testu. Przełączników nie usuwaj (tylko na wyraźne
@@ -114,6 +118,10 @@ produkcję** (Andrzej 2026-12-17), także gdy kontrakt mówi „push: nie”: wt
 proponujesz poprawkę kontraktu; repo bez remote'a → zgłoś to w domknięciu jako brak. Po commicie sprawdź, że weszło (pułapki z sekcji
 **Git**); plik makiety zmieniony w 8a musi być w `git show --stat HEAD`. Nie ma go → dołóż (`git commit --amend`)
 **przed** tagiem i pushem. Po wdrożeniu — weryfikacja z kontraktu i obecność rejestru z kroku 3 na produkcji.
+**Weryfikacja nie przeszła → stop** (bez 9b–10) i meldunek, co padło. Zaproponuj powrót i zrób go dopiero po „tak”
+Andrzeja (2026-12-17): (a) winny element ma przełącznik → `prod-nogo`, `naProdukcji: false`, rejestr na produkcję;
+(b) brak przełącznika albo przyczyna niejasna → wdrożenie poprzedniego wydania komendą **Powrót** z kontraktu (brak
+komendy → powiedz to i zaproponuj ją). Zweryfikuj ponownie, zapisz przebieg w dzienniku sesji i w domknięciu.
 W Code Mode krok 9 dzielisz na osobne skrypty (sekcja **Code Mode** niżej).
 
 **9b. Czynności po wdrożeniu z kontraktu.** Sekcja **Wydanie** (albo **Zgłoszenia**) kontraktu może opisywać kroki po
@@ -127,8 +135,9 @@ go i obwódkę i znikają z panelu „Zmiany”; zostają tylko `prod-nogo` (cze
 „Zmiany · 0” na zielono, a na ekranach nie ma żadnych ramek — nowa sesja zaczyna od czystej karty.
 
 **11. Domknięcie:** **weszło na produkcję** (po punkcie, z kodem) · **wycofane z produkcji** · **czeka w teście (nogo)**
-· zgłoszenia oznaczone „Wdrożone” (krok 9b) · zaktualizowane dokumenty (plik: co zmieniono) · makieta (plik, liczba ekranów, commit; albo „zbudowana od zera” / „brak UI”) · pełna tabela
-backlogu. Bez listy „Do sprawdzenia” (sprawdzono na
+· zgłoszenia oznaczone „Wdrożone” (krok 9b) · zaktualizowane dokumenty (plik: co zmieniono) · makieta (plik, liczba ekranów, commit; albo „zbudowana od zera” / „brak UI”) · **przełączniki do sprzątnięcia**:
+wpisy `prod` z `wydane` starszym niż trzecie od końca wydanie, lista z kodami i jedna propozycja („posprzątaj znaczniki”
+usuwa ich przełączniki i wpisy; decyduje Andrzej) · pełna tabela backlogu. Bez listy „Do sprawdzenia” (sprawdzono na
 teście); wyjątek: `brak` w sekcji **Środowisko testowe** → lista „co przetestować” po wydaniu. Nie pytaj „co dalej”.
 
 ## Code Mode (sesja `klaudiusz`)

@@ -51,13 +51,21 @@ listę numerów włączonych elementów (status `prod`), bo z niej czytają prze
   `prod-nogo` (grep po paczce).
 
 ## Przełącznik w kodzie
-`wlaczone(kod)` = środowisko testowe → zawsze `true`; produkcja → `status == "prod"`.
+`wlaczone(kod)` = środowisko testowe → zawsze `true`, poza podglądem produkcji (niżej); produkcja → `status == "prod"`.
 - Nowy element: cały za przełącznikiem. Zmiana istniejącego: stara i nowa ścieżka obok siebie, wybór przełącznikiem.
 - Przełącznik zostaje w kodzie także po `prod`, bo umożliwia późniejsze wycofanie. Usuwanie przełączników tylko na
   wyraźne polecenie Andrzeja („posprzątaj znaczniki”); element bez przełącznika da się wycofać już tylko rewertem kodu.
+  Domknięcie końca sesji wypisuje przełączniki starsze niż trzy wydania jako kandydatów do sprzątnięcia.
 - Produkcja czyta własną kopię rejestru z ostatniego końca sesji; test ma własną, odświeżaną przy każdym checkpoincie.
 - Nie da się wyłączyć: migracje schematu, zmiany danych, skutki zewnętrzne. Taki wpis ma w `opis` dopisek
   „bez przełącznika”; jego wycofanie wymaga zgody i osobnej zmiany cofającej.
+
+## Podgląd produkcji (tylko test, Andrzej 2026-12-17)
+Test zwykle włącza wszystko, więc nikt nie widzi dokładnie tego zestawu, który wyjdzie. Tryb podglądu na teście (np.
+`?jak-produkcja` w adresie, zapamiętany dla karty) sprawia, że `wlaczone(kod)` zwraca `true` tylko dla `prod` i dla
+`prod-go` bez `wkrotce`, resztę wyłącza. Panel „Zmiany” zostaje i pokazuje plakietkę „Podgląd produkcji”, żeby trybu
+nie pomylić ze zwykłym testem. Koniec sesji podaje link do podglądu przed pytaniem o „tak”. Przełączniki po stronie
+serwera czytają ten sam znacznik z nagłówka albo ciasteczka ustawianego przez podgląd.
 
 ## Obwódki (tylko test)
 Element `rodzaj: ui` oznaczony w kodzie kodem wpisu. Kolor z rejestru: `prod-go` zielony, `prod-nogo` czerwony,
@@ -88,12 +96,13 @@ widoku i nad każdym okienkiem (dialog, modal, arkusz, pełnoekranowy kreator) w
 - Rejestr: `<ścieżka>/znaczniki.json` · przełącznik: `<plik / funkcja>` · obwódka: `<helper>` · panel: `<komponent>`
 - Wgranie rejestru na test (dokładnie): `<komenda>` → weryfikacja: `<komenda / wynik>`
 - Produkcja czyta rejestr z: `<ścieżka w artefakcie>` (pakowany przy końcu sesji)
+- Podgląd produkcji na teście: `<adres z ?jak-produkcja>` | jeszcze nie (wpis w backlogu)
 ```
 Albo `brak (powód)`, np. projekt bez interfejsu i produkcji. Wtedy statusy żyją tylko w rejestrze, a koniec sesji wydaje
 wszystko albo nic (pyta Andrzeja).
 
 ## Wdrożenie w projekcie (jedno pytanie na raz)
 1. Typ projektu i miejsce rejestru (wyczytaj z repo). 2. Jak kod odróżnia test od produkcji (zmienna, wariant buildu,
-ścieżka). 3. Przełącznik, helper obwódki, panel w ramie widoku i okienka. 4. Komenda wgrania rejestru na test.
+ścieżka). 3. Przełącznik (z podglądem produkcji), helper obwódki, panel w ramie widoku i okienka. 4. Komenda wgrania rejestru na test.
 5. Projekt sekcji → zapis po akceptacji. Elementy już na produkcji bez przełącznika: wpis `prod` tylko gdy Andrzej
 chce mieć możliwość ich wycofania (wtedy przełącznik dopisujemy w sprincie).

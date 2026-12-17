@@ -38,6 +38,7 @@ Domknięcie · Zasady
 - Rejestr: `<ścieżka>/znaczniki.json` · przełącznik: `<plik / funkcja>` · obwódka: `<helper>` · panel: `<komponent>`
 - Wgranie rejestru na test (dokładnie): `<komenda>` → weryfikacja: `<komenda / wynik>`
 - Produkcja czyta rejestr z: `<ścieżka w artefakcie>`
+- Podgląd produkcji na teście: `<adres z ?jak-produkcja>` | jeszcze nie
 - albo: brak (<powód>, <data>)
 
 ## Bramy jakości
@@ -55,6 +56,7 @@ Domknięcie · Zasady
 
 ## Wydanie
 - Notatki do wydania: brak | gdzie, limit znaków, styl · Wdrożenie przy końcu sesji: brak | komenda (dokładna)
+- Powrót (dokładna): `<komenda wdrażająca poprzednie wydanie, np. z tagu>` | brak (powód)
 - Zamrożenie kodu po udanym buildzie: tak | nie dotyczy
 
 ## Git
