@@ -13,6 +13,9 @@ done
 command -v node >/dev/null || { echo "widoki: brak Node. Plik HTML otwórz zwykłą przeglądarką." >&2; exit 4; }
 "$(dirname "$0")/lavish-latka.sh" "$LAVISH_VERSION"
 case "$1" in *.html|*.htm) OTWARCIE=1 ;; *) OTWARCIE=0 ;; esac
+# Standard (Andrzej 2026-12-14): każdy otwierany i nasłuchiwany widok ma na dole „Wyślij wszystko” (pasek.mjs; WIDOKI_PASEK=0 wyłącza).
+WIDOK="$1"; [ "$1" = poll ] && WIDOK="$2"
+case "$WIDOK" in *.html|*.htm) [ "${WIDOKI_PASEK:-1}" = 0 ] || [ ! -f "$WIDOK" ] || node "$(dirname "$0")/pasek.mjs" "$WIDOK" || echo "widoki: pasek „Wyślij wszystko” pominięty" >&2 ;; esac
 if [ "$WIDOKI_VSCODE" != "1" ] || [ "$OTWARCIE" != "1" ] || [ "${LAVISH_AXI_NO_OPEN:-}" = "1" ] || [[ " $* " == *" --no-open "* ]]; then
   exec npx -y "lavish-axi@${LAVISH_VERSION}" "$@"
 fi

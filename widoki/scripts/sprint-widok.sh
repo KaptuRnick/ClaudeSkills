@@ -19,15 +19,27 @@ fi
 TABS=()
 # „Do sprawdzenia” (ostatnie wgranie na test) jako pierwsza zakładka: karty ze zrzutami z .json, zapasowo lista z .md.
 DS=docs/html/sessions/do-sprawdzenia.json; [ -f "$DS" ] || DS=docs/html/sessions/do-sprawdzenia.md
-if [ -f "$DS" ] && "$NODE" "$S/scripts/sprawdzenie.mjs" "$DS" docs/html/sessions/do-sprawdzenia.html >/dev/null; then
+if [ -f "$DS" ] && "$NODE" "$S/scripts/sprawdzenie.mjs" "$DS" docs/html/sessions/do-sprawdzenia.html --bez-decyzji >/dev/null; then
   TABS+=(--tab "Do sprawdzenia=docs/html/sessions/do-sprawdzenia.html")
 fi
+# „Decyzje” (Andrzej 2026-12-16): pytania do niego tylko tutaj, nigdy w Planie ani w „Do sprawdzenia”. Źródła: decyzje.json i pole
+# „decyzje” listy wyżej (starszy zapis); bez nich zakładki nie ma (kod 3).
+if "$NODE" "$S/scripts/decyzje.mjs" docs/html/sessions/decyzje.html docs/html/sessions/decyzje.json "$DS" >/dev/null; then
+  TABS+=(--tab "Decyzje=docs/html/sessions/decyzje.html")
+elif [ $? -ne 3 ]; then echo "UWAGA: zakładka Decyzje nie powstała, sprawdź docs/html/sessions/decyzje.json"; fi
 TABS+=(--tab "Backlog=docs/html/backlog/backlog.html")
 # Plan: 10 najnowszych planów, wybór u góry zakładki (najnowszy pierwszy; data, tytuł, status zatwierdzenia).
 P="$(ls -t docs/html/plans/*.html 2>/dev/null | head -10 | paste -sd, -)"; [ -n "$P" ] && TABS+=(--tab "Plan=$P")
 R="$(ls -t docs/html/reports/*.html 2>/dev/null | head -1)"; [ -n "$R" ] && TABS+=(--tab "Sesja=$R")
+# Dodatkowe zakładki projektu: docs/html/sessions/zakladka-<Nazwa>.html (np. przegląd przewodnika ze zrzutami, karty jak „Do sprawdzenia”).
+for f in docs/html/sessions/zakladka-*.html; do [ -f "$f" ] && { n="$(basename "$f" .html)"; TABS+=(--tab "${n#zakladka-}=$f"); }; done
+# Numer wczytania strony w przeglądarce przed zapisem: po zapisie sprawdzamy, czy okno Lavisha wczytało nową wersję.
+REV0="$("$NODE" "$S/scripts/lavish-odswiezenie.mjs" rewizja docs/html/sessions/sesja.html 2>/dev/null)"
 "$NODE" "$S/scripts/sesja.mjs" docs/html/sessions/sesja.html --title "Sesja $PROJ" "${TABS[@]}" >/dev/null || skip "sesja.mjs"
 echo "widok HTML: file://$(pwd)/docs/html/sessions/sesja.html"
+# Kopia online (Andrzej 2026-12-10: podgląd z telefonu przez Remote Control): projekt z wykonywalnym bin/widoki-online.sh
+# dostaje każdą nową wersję strony sesji na swój serwer; skrypt projektu drukuje adres. Błąd wysyłki nie blokuje widoku.
+if [ -x bin/widoki-online.sh ]; then timeout 120 bin/widoki-online.sh docs/html/sessions/sesja.html 2>/dev/null || echo "widok online: wysyłka nieudana"; fi
 # Komentarze i adnotacje daje tylko edytor Lavish (adres http://127.0.0.1…), nie goły plik file://.
 # Jedna strona sesji z zakładkami (Do sprawdzenia, Backlog, Plan, Sesja) jest jedynym adresem z komentarzami.
 # --reopen: sesja zamknięta w przeglądarce wraca przy każdym odświeżeniu (Andrzej 2026-11-23: widok ma być zawsze aktualny).
@@ -40,3 +52,5 @@ if [ "${WIDOKI_LAVISH:-1}" != "0" ] && command -v npx >/dev/null 2>&1; then
     echo "Lavish nie wystartował: komentarzy brak, widok działa tylko do odczytu"
   fi
 fi
+# Andrzej 2026-12-10: okno bez połączenia z Lavishem pokazywało starą wersję i nikt o tym nie wiedział — zawsze sprawdź.
+[ -n "$REV0" ] && "$NODE" "$S/scripts/lavish-odswiezenie.mjs" czekaj docs/html/sessions/sesja.html "$REV0" 15

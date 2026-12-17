@@ -35,6 +35,7 @@ svg.fig text{font-family:system-ui,sans-serif}
 .opt span.rec::before{content:"rekomendacja";display:block;font-size:10.5px;text-transform:uppercase;color:var(--olive);letter-spacing:.05em}
 .foot{margin-top:40px;font-size:12px;color:var(--mute)}
 @media (max-width:760px){.ba,.goal{grid-template-columns:1fr}}
+fieldset.card{margin:0;min-width:0}fieldset.card legend{float:left;width:100%;margin-bottom:6px}fieldset.card legend+*{clear:both}fieldset.card label{display:flex;gap:8px;align-items:center;margin:6px 0;cursor:pointer}fieldset.card textarea{width:100%;font:inherit;border:1px solid #E3DACC;border-radius:8px;padding:6px 8px}
 </style></head><body><div class="wrap">
 
 <h1>Plan: [TEMAT]</h1>
@@ -111,14 +112,13 @@ svg.fig text{font-family:system-ui,sans-serif}
 </svg>
 </div>
 
-<!-- BLOK 5: karty decyzji -->
-<h2>5. Do decyzji</h2>
-<div class="cards">
-  <div class="card"><h3>[pytanie decyzyjne]</h3>[kontekst w jednym zdaniu]
-    <div class="opt"><span class="rec">[opcja zalecana]</span><span>[opcja druga]</span></div></div>
-  <div class="card"><h3>[pytanie decyzyjne 2]</h3>[kontekst]
-    <div class="opt"><span class="rec">[opcja zalecana]</span><span>[opcja druga]</span></div></div>
-</div>
+<!-- BLOK 5: akceptacja planu. Pytania do Andrzeja stoją w zakładce „Decyzje” (docs/html/sessions/decyzje.json), tutaj najwyżej odsyłacz. -->
+<h2>5. Akceptacja</h2>
+<p>Plan zależy od: <a href="#Decyzje" data-do-zakladki="Decyzje">decyzja D1</a> [usuń zdanie, gdy nie zależy].</p>
+<fieldset class="card" id="A-plan" data-grupa="Plan [#NN]"><legend><b>Plan [#NN]</b></legend>
+  <label><input type="radio" name="A-plan" value="ok"> <span>Akceptuję plan, można robić</span></label>
+  <label><input type="radio" name="A-plan" value="nie"> <span>Jeszcze nie, piszę niżej, co zmienić</span></label>
+  <textarea id="A-plan-uwagi" data-etykieta="Plan [#NN], uwagi" rows="2" aria-label="Uwagi do planu"></textarea></fieldset>
 
 <div class="foot">widoki · szablon planu · zamień [nawiasy] na treść projektu, usuń bloki, których nie potrzebujesz</div>
 </div>

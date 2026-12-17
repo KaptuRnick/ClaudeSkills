@@ -17,7 +17,8 @@ Instalacja: skopiuj folder do `~/.claude/skills/widoki/`.
 | Raport wydania z sekcji CHANGELOG-u, oś statusów z rejestru znaczników, opcjonalne szkice ekranów | `node scripts/raport.mjs CHANGELOG.md 62 out.html [--znaczniki znaczniki.json] [--szkice szkice.json]` |
 | Strona sesji: jedna strona z zakładkami (sekcje jednego dokumentu, komentarze Lavish w treści) | `node scripts/sesja.mjs out.html --tab "Backlog=backlog.html" --tab "Plan=plan.html"` |
 | Jedno polecenie dla skilli sprintu: backlog + strona sesji, bez zbędnych kroków | `scripts/sprint-widok.sh BACKLOG.md "Projekt"` |
-| Otwarcie w przeglądarce z adnotacjami (Lavish, `share` zablokowany) | `scripts/lavish.sh <plik.html>` |
+| Otwarcie w przeglądarce z adnotacjami (Lavish, `share` zablokowany); dodaje pasek „Wyślij wszystko” | `scripts/lavish.sh <plik.html>` |
+| Sam pasek „Wyślij wszystko” (zmienione pola, wybory i komentarze jednym przyciskiem) | `node scripts/pasek.mjs <plik.html>` |
 
 Każdy plik wynikowy jest samowystarczalny (CSS inline), działa też otwarty dwuklikiem bez Lavisha.
 

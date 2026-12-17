@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { stylKomentarzy } from './sesja-komentarze.mjs';
+import { bezPaska, bezPrzywracania, zPaskiem } from './pasek.mjs';
 import { etykietaPlanu } from './sesja-plany.mjs';
 import { powodUwagi, STYL_UWAGI } from './sesja-uwaga.mjs';
 import { skladajWidok, SKRYPT_ZAKRESU } from './sesja-widok.mjs';
@@ -23,7 +24,7 @@ if (!out || !tabs.length) { console.error('Użycie: sesja.mjs <out.html> --tab "
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 let k = 0;
 const zakladki = tabs.map(([n, f]) => {
-  const pliki = f.split(',').filter(Boolean).map((plik) => ({ plik, html: readFileSync(plik, 'utf8') }));
+  const pliki = f.split(',').filter(Boolean).map((plik) => ({ plik, html: bezPaska(readFileSync(plik, 'utf8')) }));
   const widoki = pliki.map(({ plik, html }) => {
     const uwaga = powodUwagi(html, plik, pliki);
     return { uwaga, etykieta: `${uwaga ? '● ' : ''}${etykietaPlanu(html, plik)}`, ...skladajWidok(html, k++) };
@@ -34,20 +35,18 @@ const panels = zakladki.flatMap((z) => z.widoki);
 const glowa = [...new Set(panels.flatMap((p) => p.glowa.split('\n')).filter(Boolean))].join('\n');
 const widok = (p, i, ukryty) => `<div data-widok="${i}"${p.klasa ? ` class="${esc(p.klasa)}"` : ''}${ukryty ? ' hidden' : ''}>\n${p.body}\n</div>`;
 let nr = 0;
-const tresc = zakladki.map((z, n) => {
+const tresc = bezPrzywracania(zakladki.map((z, n) => {
   const od = nr; nr += z.widoki.length;
   const wybor = z.widoki.length > 1 ? `<div class="sesja-wybor"><select data-wybor="${n}" aria-label="${esc(z.n)}">${z.widoki.map((p, j) => `<option value="${od + j}">${esc(p.etykieta)}</option>`).join('')}</select></div>` : '';
   return `<section data-zakladka="${n}" aria-label="${esc(z.n)}" hidden>${wybor}\n${z.widoki.map((p, j) => widok(p, od + j, j > 0)).join('\n')}\n</section>`;
-}).join('\n').replace(/<form\b(?![^>]*autocomplete)/gi, '<form autocomplete="off"');   // bez przywracania starych wyborów po F5
-// Widok z formularzem → jeden pasek „Wyślij wszystko” na dole strony (Andrzej 2026-12-11, assets/wyslij-wszystko.html).
-const pasek = /<form\b/i.test(tresc) ? readFileSync(new URL('../assets/wyslij-wszystko.html', import.meta.url), 'utf8') : '';
+}).join('\n'));   // bez przywracania starych wyborów po F5
 const html = `<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 ${glowa}
 <style>
 html,body{margin:0;background:#FAF9F5;color:#141413}
-nav.sesja-zakladki{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:4px;padding:8px 14px;background:#141413;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.sesja-zakladki{position:sticky;top:0;z-index:1000;display:flex;align-items:center;overflow-x:auto;gap:4px;padding:8px 14px;background:#141413;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.sesja-zakladki b{color:#FAF9F5;margin-right:14px;font-size:14px}
 nav.sesja-zakladki button{font:inherit;font-size:14px;color:#cfcac0;background:none;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
 nav.sesja-zakladki button:hover{background:#2b2a27}
@@ -74,6 +73,9 @@ const bs=[...document.querySelectorAll('nav.sesja-zakladki button')],ss=[...docu
 document.querySelectorAll('[data-wybor]').forEach((w)=>w.onchange=()=>w.closest('section').querySelectorAll(':scope > [data-widok]').forEach((d)=>{d.hidden=d.dataset.widok!==w.value}));
 function show(i){bs.forEach((b,n)=>b.setAttribute('aria-selected',n===i));ss.forEach((s,n)=>{s.hidden=n!==i});try{history.replaceState(null,'','#'+encodeURIComponent(bs[i].textContent))}catch(e){}}
 bs.forEach((b,n)=>b.onclick=()=>show(n));
+// Odsyłacz do innej zakładki (<a href="#Decyzje" data-do-zakladki="Decyzje">): plan odsyła do decyzji, zamiast ją powtarzać.
+document.addEventListener('click',(e)=>{const a=e.target.closest?.('[data-do-zakladki]');if(!a)return;e.preventDefault();
+const n=bs.findIndex(b=>b.textContent===a.dataset.doZakladki);if(n>=0){show(n);scrollTo(0,0)}});
 // Lavish podaje stronie selektory komentarzy w kolejce (lavish:queuedAnchors): ramka od razu po dodaniu komentarza.
 addEventListener('message',(e)=>{const m=e.data;if(!m||m.type!=='lavish:queuedAnchors')return;
 document.querySelectorAll('[data-lavish-w-kolejce]').forEach((el)=>el.removeAttribute('data-lavish-w-kolejce'));
@@ -81,7 +83,7 @@ for(const s of Array.isArray(m.selectors)?m.selectors:[]){try{document.querySele
 const h=decodeURIComponent(location.hash.slice(1)),k=bs.findIndex(b=>b.textContent===h);show(k>=0?k:0);
 ${panels.map((p) => p.js).join('\n')}
 window.lavish?.setDocumentMeta?.({title:${JSON.stringify(title)}});
-</script>${pasek}</body></html>`;
+</script></body></html>`;
 mkdirSync(dirname(resolve(out)), { recursive: true });
-writeFileSync(out, html);
-console.log(`OK ${out}: ${panels.length} zakładek (${panels.map((p) => p.n).join(', ')})`);
+writeFileSync(out, zPaskiem(html, { wymus: true }));   // jeden pasek „Wyślij wszystko” na całą stronę (Andrzej 2026-12-14: standard, nie tylko z formularzem)
+console.log(`OK ${out}: ${panels.length} zakładek (${zakladki.map((z) => z.n).join(', ')})`);
