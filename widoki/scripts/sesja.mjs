@@ -9,7 +9,7 @@ import { dirname, resolve } from 'node:path';
 import { stylKomentarzy } from './sesja-komentarze.mjs';
 import { bezPaska, bezPrzywracania, zPaskiem } from './pasek.mjs';
 import { etykietaPlanu } from './sesja-plany.mjs';
-import { powodUwagi, STYL_UWAGI } from './sesja-uwaga.mjs';
+import { uwagaWidoku, STYL_UWAGI } from './sesja-uwaga.mjs';
 import { skladajWidok, SKRYPT_ZAKRESU } from './sesja-widok.mjs';
 
 const args = process.argv.slice(2);
@@ -26,10 +26,12 @@ let k = 0;
 const zakladki = tabs.map(([n, f]) => {
   const pliki = f.split(',').filter(Boolean).map((plik) => ({ plik, html: bezPaska(readFileSync(plik, 'utf8')) }));
   const widoki = pliki.map(({ plik, html }) => {
-    const uwaga = powodUwagi(html, plik, pliki);
-    return { uwaga, etykieta: `${uwaga ? '● ' : ''}${etykietaPlanu(html, plik)}`, ...skladajWidok(html, k++) };
+    const uwaga = uwagaWidoku(html, plik, pliki);
+    return { uwaga, etykieta: `${uwaga ? `● (${uwaga.liczba}) ` : ''}${etykietaPlanu(html, plik)}`, ...skladajWidok(html, k++) };
   });
-  return { n, widoki, uwaga: widoki.map((w) => w.uwaga).filter(Boolean) };
+  const czeka = widoki.filter((w) => w.uwaga);
+  // Na starcie widać pierwszy widok, który czeka: czerwona zakładka nie może pokazywać czegoś zatwierdzonego (2026-12-17).
+  return { n, widoki, start: Math.max(0, widoki.findIndex((w) => w.uwaga)), liczba: czeka.reduce((a, w) => a + w.uwaga.liczba, 0), powody: [...new Set(czeka.map((w) => w.uwaga.powod))] };
 });
 const panels = zakladki.flatMap((z) => z.widoki);
 const glowa = [...new Set(panels.flatMap((p) => p.glowa.split('\n')).filter(Boolean))].join('\n');
@@ -37,8 +39,8 @@ const widok = (p, i, ukryty) => `<div data-widok="${i}"${p.klasa ? ` class="${es
 let nr = 0;
 const tresc = bezPrzywracania(zakladki.map((z, n) => {
   const od = nr; nr += z.widoki.length;
-  const wybor = z.widoki.length > 1 ? `<div class="sesja-wybor"><select data-wybor="${n}" aria-label="${esc(z.n)}">${z.widoki.map((p, j) => `<option value="${od + j}">${esc(p.etykieta)}</option>`).join('')}</select></div>` : '';
-  return `<section data-zakladka="${n}" aria-label="${esc(z.n)}" hidden>${wybor}\n${z.widoki.map((p, j) => widok(p, od + j, j > 0)).join('\n')}\n</section>`;
+  const wybor = z.widoki.length > 1 ? `<div class="sesja-wybor"><select data-wybor="${n}" aria-label="${esc(z.n)}">${z.widoki.map((p, j) => `<option value="${od + j}"${j === z.start ? ' selected' : ''}>${esc(p.etykieta)}</option>`).join('')}</select></div>` : '';
+  return `<section data-zakladka="${n}" aria-label="${esc(z.n)}" hidden>${wybor}\n${z.widoki.map((p, j) => widok(p, od + j, j !== z.start)).join('\n')}\n</section>`;
 }).join('\n'));   // bez przywracania starych wyborów po F5
 const html = `<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -65,22 +67,22 @@ ${panels.map((p) => `<style>\n${p.css}\n</style>`).join('\n')}
 ${stylKomentarzy(dirname(resolve(out)))}
 </style>
 </head><body>
-<nav class="sesja-zakladki" role="tablist"><b>${esc(title)}</b>${zakladki.map((z, i) => `<button role="tab" data-i="${i}" aria-selected="false"${z.uwaga.length ? ` class="uwaga" title="${esc([...new Set(z.uwaga)].join(', '))}"` : ''}>${esc(z.n)}</button>`).join('')}</nav>
+<nav class="sesja-zakladki" role="tablist"><b>${esc(title)}</b>${zakladki.map((z, i) => `<button role="tab" data-i="${i}" data-n="${esc(z.n)}" aria-selected="false"${z.liczba ? ` class="uwaga" title="${esc(z.powody.join(', '))}"` : ''}>${esc(z.n)}${z.liczba ? ` (${z.liczba})` : ''}</button>`).join('')}</nav>
 ${tresc}
 <script>
 ${SKRYPT_ZAKRESU}
 const bs=[...document.querySelectorAll('nav.sesja-zakladki button')],ss=[...document.querySelectorAll('section[data-zakladka]')];
 document.querySelectorAll('[data-wybor]').forEach((w)=>w.onchange=()=>w.closest('section').querySelectorAll(':scope > [data-widok]').forEach((d)=>{d.hidden=d.dataset.widok!==w.value}));
-function show(i){bs.forEach((b,n)=>b.setAttribute('aria-selected',n===i));ss.forEach((s,n)=>{s.hidden=n!==i});try{history.replaceState(null,'','#'+encodeURIComponent(bs[i].textContent))}catch(e){}}
+function show(i){bs.forEach((b,n)=>b.setAttribute('aria-selected',n===i));ss.forEach((s,n)=>{s.hidden=n!==i});try{history.replaceState(null,'','#'+encodeURIComponent(bs[i].dataset.n))}catch(e){}}
 bs.forEach((b,n)=>b.onclick=()=>show(n));
 // Odsyłacz do innej zakładki (<a href="#Decyzje" data-do-zakladki="Decyzje">): plan odsyła do decyzji, zamiast ją powtarzać.
 document.addEventListener('click',(e)=>{const a=e.target.closest?.('[data-do-zakladki]');if(!a)return;e.preventDefault();
-const n=bs.findIndex(b=>b.textContent===a.dataset.doZakladki);if(n>=0){show(n);scrollTo(0,0)}});
+const n=bs.findIndex(b=>b.dataset.n===a.dataset.doZakladki);if(n>=0){show(n);scrollTo(0,0)}});
 // Lavish podaje stronie selektory komentarzy w kolejce (lavish:queuedAnchors): ramka od razu po dodaniu komentarza.
 addEventListener('message',(e)=>{const m=e.data;if(!m||m.type!=='lavish:queuedAnchors')return;
 document.querySelectorAll('[data-lavish-w-kolejce]').forEach((el)=>el.removeAttribute('data-lavish-w-kolejce'));
 for(const s of Array.isArray(m.selectors)?m.selectors:[]){try{document.querySelectorAll(String(s)).forEach((el)=>el.setAttribute('data-lavish-w-kolejce',''))}catch(_){}}});
-const h=decodeURIComponent(location.hash.slice(1)),k=bs.findIndex(b=>b.textContent===h);show(k>=0?k:0);
+const h=decodeURIComponent(location.hash.slice(1)),k=bs.findIndex(b=>b.dataset.n===h);show(k>=0?k:0);
 ${panels.map((p) => p.js).join('\n')}
 window.lavish?.setDocumentMeta?.({title:${JSON.stringify(title)}});
 </script></body></html>`;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PostToolUse (Write|Edit): gdy zapisano plik w docs/html/plans/, docs/html/reports/, docs/html/sessions/decyzje.json albo listę docs/html/sessions/do-sprawdzenia.(json|md)
+# PostToolUse (Write|Edit): gdy zapisano plik w docs/html/plans/, docs/html/reports/, docs/html/sessions/decyzje.json, Instrukcje/*.md albo listę docs/html/sessions/do-sprawdzenia.(json|md)
 # (JSON: najpierw zrzuty skryptem projektu), odśwież stronę sesji
 # (zakładki Do sprawdzenia / Plan / Sesja) bez polegania na pamięci modelu. Wynik trafia do modelu jako additionalContext.
 S="$(cd "$(dirname "$0")" && pwd)"
@@ -7,8 +7,8 @@ S="$(cd "$(dirname "$0")" && pwd)"
 command -v jq >/dev/null 2>&1 || exit 0
 IN="$(cat)"
 FP="$(printf '%s' "$IN" | jq -r '.tool_input.file_path // empty')"
-case "$FP" in */docs/html/plans/*.html|*/docs/html/reports/*.html|*/docs/html/sessions/do-sprawdzenia.md|*/docs/html/sessions/do-sprawdzenia.json|*/docs/html/sessions/decyzje.json) ;; *) exit 0 ;; esac
-ROOT="$(cd "$(dirname "$FP")/../../.." 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+case "$FP" in */docs/html/plans/*.html|*/docs/html/reports/*.html|*/docs/html/sessions/do-sprawdzenia.md|*/docs/html/sessions/do-sprawdzenia.json|*/docs/html/sessions/decyzje.json|*/Instrukcje/*.md) ;; *) exit 0 ;; esac
+ROOT="$(cd "$(dirname "$FP")" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null)" || exit 0
 cd "$ROOT" || exit 0
 [ -f SPRINT.md ] || exit 0
 B=""; for f in BACKLOG.md docs/BACKLOG.md docs/backlog.md backlog.md; do [ -f "$f" ] && { B="$f"; break; }; done
