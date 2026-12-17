@@ -57,6 +57,8 @@ zgłoszeń) trafia do sekcji `## Do wydania` na górze changelogu (z niej koniec
 temat `checkpoint: <kody go> go, <kody nogo> nogo`. **Bez** podbijania wersji, tagu, pusha, buildu produkcyjnego,
 wpisu wydania w changelogu i dokumentacji (sekcja „Do wydania” z kroku 3 to nie wydanie), nawet gdy kontrakt (pisany przed 2026-11-18) przypisuje je „checkpointowi” — w nowym
 przebiegu należą do `end-session`. Pułapki z sekcji Git (np. weryfikacja staged) obowiązują.
+Wyjątek (Andrzej 2026-12-17): commit z kodem, który już działa na produkcji (wdrożenie poza `end-session`), pushujesz
+od razu, zasada 5 `../sprint-start/SKILL.md`. Checkpoint sam niczego na produkcję nie wdraża.
 
 **5. Podsumowanie** (krótko): `go:` kody i nazwy · `nogo:` kody i nazwy · do wycofania z produkcji przy końcu sesji ·
 hash commita · **stan celu sprintu**: plan zrobiony w całości albo „checkpoint w trakcie sprintu” z listą kroków i kodów

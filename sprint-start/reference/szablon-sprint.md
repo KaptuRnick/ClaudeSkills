@@ -58,7 +58,7 @@ Domknięcie · Zasady
 - Zamrożenie kodu po udanym buildzie: tak | nie dotyczy
 
 ## Git
-- Gałąź: `<main | gałęzie funkcji>` · Commit: język, format, stopka · Checkpoint: lokalny commit bez tagu i pusha · Koniec sesji: tag + push tak | nie
+- Gałąź: `<main | gałęzie funkcji>` · Commit: język, format, stopka · Checkpoint: lokalny commit bez tagu i pusha · Koniec sesji: commit + push zawsze (każde wdrożenie na produkcję, także poza końcem sesji, od razu push), tag tak | nie
 - Pułapki: (np. OneDrive FUSE — `touch` przed `git add` + weryfikacja staged)
 
 ## Domknięcie

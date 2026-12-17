@@ -108,6 +108,11 @@ odpowiedzi jest błędem skilla. Jeśli cel podał już w poleceniu, tabela i ta
    jego potwierdzeniu; numeruj tak, żeby numery się nie zmieniały między odpowiedziami.
 5. Commit tylko przy checkpoincie (lokalny), produkcja tylko przy końcu sesji. „Checkpoint” → `sprint-checkpoint`
    (statusy go/nogo + commit); „koniec sesji” / `/end-session` → `end-session` (wydanie, tag, push).
+   **Produkcja = commit + push od razu (Andrzej 2026-12-17, twarde):** każde wdrożenie na produkcję, w `end-session`
+   i poza nim (np. pilna poprawka na wyraźne polecenie Andrzeja), kończy się w tej samej turze commitem i pushem
+   do remote'a, zanim zgłosisz „gotowe”. Kod działający na produkcji nigdy nie żyje tylko w lokalnym gicie. Kontrakt
+   z „push: nie” albo repo bez remote'a → zgłoś Andrzejowi i zaproponuj poprawkę kontraktu. Test to nie produkcja:
+   wgranie na test nie wymaga pusha.
 6. Zasady danych testu z kontraktu (np. wspólna baza → tylko zmiany dodające) są twarde; zmiana, której test nie
    może bezpiecznie przyjąć, czeka na koniec sesji i zgodę użytkownika.
 7. **„ok” = GO (decyzja Andrzeja 2026-11-18):** „ok” przy punkcie listy „Do sprawdzenia” to `prod-go` elementu, którego

@@ -109,7 +109,9 @@ zapisanego **wzorca** (wypełniony stan danych przykładowych + lista ekranów w
 4. Projekt bez UI → odnotuj w podsumowaniu „bez makiety (brak UI)”.
 
 **9.** Commit (format i stopka z kontraktu), `git add` konkretnych plików, nie `-A`; placeholdery wypełnij wartościami
-z tego wydania. Tag, push i wdrożenie — komendami z kontraktu. Po commicie sprawdź, że weszło (pułapki z sekcji
+z tego wydania. Tag, push i wdrożenie — komendami z kontraktu. **Push jest obowiązkowy przy każdym wdrożeniu na
+produkcję** (Andrzej 2026-12-17), także gdy kontrakt mówi „push: nie”: wtedy pushujesz (tag dalej wg kontraktu) i w domknięciu
+proponujesz poprawkę kontraktu; repo bez remote'a → zgłoś to w domknięciu jako brak. Po commicie sprawdź, że weszło (pułapki z sekcji
 **Git**); plik makiety zmieniony w 8a musi być w `git show --stat HEAD`. Nie ma go → dołóż (`git commit --amend`)
 **przed** tagiem i pushem. Po wdrożeniu — weryfikacja z kontraktu i obecność rejestru z kroku 3 na produkcji.
 W Code Mode krok 9 dzielisz na osobne skrypty (sekcja **Code Mode** niżej).
