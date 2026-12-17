@@ -8,6 +8,17 @@ command -v jq >/dev/null 2>&1 || exit 0
 IN="$(cat)"
 FP="$(printf '%s' "$IN" | jq -r '.tool_input.file_path // empty')"
 case "$FP" in */docs/html/plans/*.html|*/docs/html/reports/*.html|*/docs/html/sessions/do-sprawdzenia.md|*/docs/html/sessions/do-sprawdzenia.json|*/docs/html/sessions/decyzje.json|*/Instrukcje/*.md) ;; *) exit 0 ;; esac
+# Wspólne ~/Projekty/Instrukcje/ nie leży w repo: odśwież każdy projekt, który ma już stronę sesji (Andrzej widział stary stan 2026-12-17).
+case "$FP" in "$HOME/Projekty/Instrukcje/"*)
+  OUT=""; for SH in $(find "$HOME/Projekty" -maxdepth 5 -path '*/docs/html/sessions/sesja.html' -not -path '*/node_modules/*' 2>/dev/null); do
+    R="${SH%/docs/html/sessions/sesja.html}"; [ -f "$R/SPRINT.md" ] || continue
+    B=""; for f in BACKLOG.md docs/BACKLOG.md docs/backlog.md backlog.md; do [ -f "$R/$f" ] && { B="$f"; break; }; done
+    [ -n "$B" ] && OUT="$OUT$(cd "$R" && "$S/sprint-widok.sh" "$B" "$(basename "$R")" 2>&1 | head -2)
+"; done
+  [ -n "$OUT" ] || exit 0
+  jq -n --arg c "HOOK widoki: wspólne Instrukcje zmienione, strony sesji odświeżone: $OUT" '{hookSpecificOutput:{hookEventName:"PostToolUse",additionalContext:$c}}'
+  exit 0 ;;
+esac
 ROOT="$(cd "$(dirname "$FP")" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null)" || exit 0
 cd "$ROOT" || exit 0
 [ -f SPRINT.md ] || exit 0
