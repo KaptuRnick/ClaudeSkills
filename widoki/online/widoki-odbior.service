@@ -1,0 +1,11 @@
+[Unit]
+Description=Widoki: odbiór odpowiedzi z kopii online do koordynatora (most-glosowy/z-widokow)
+After=network-online.target
+
+[Service]
+ExecStart=%h/.claude/skills/widoki/online/petla.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
