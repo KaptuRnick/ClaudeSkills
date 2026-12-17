@@ -45,7 +45,7 @@ Domknięcie · Zasady
 |---|---|---|
 | Testy | `<komenda>` | tak |
 | Zero tekstów na sztywno (i18n) | `<grep pod stack>` | tak |
-| Długość plików (code-rules) | `bash ~/.claude/skills/sprint-checkpoint/scripts/audyt-dlugosci.sh <baza> '<glob>' 100 150` | nie — dowolny plik od 150 linii (ZAKAZ) albo ≥ 20% w strefie alarmu (101–149) → wpis do backlogu |
+| Długość plików (code-rules) | `bash ~/.claude/skills/sprint-checkpoint/scripts/audyt-dlugosci.sh <baza> '<globy rozdzielone spacją, np. *.js *.css>' 100 150` | nie — dowolny plik od 150 linii (ZAKAZ) albo ≥ 20% w strefie alarmu (101–149) → wpis do backlogu |
 
 ## Build i artefakt
 - Brak buildu | komenda (dokładna), wymagania (np. wolny RAM), weryfikacja, gdzie skopiować artefakt
