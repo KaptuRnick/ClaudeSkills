@@ -9,7 +9,7 @@ import { dirname, resolve } from 'node:path';
 import { stylKomentarzy } from './sesja-komentarze.mjs';
 import { bezPaska, bezPrzywracania, zPaskiem } from './pasek.mjs';
 import { etykietaPlanu } from './sesja-plany.mjs';
-import { uwagaWidoku, STYL_UWAGI } from './sesja-uwaga.mjs';
+import { uwagaWidoku, STYL_UWAGI, SKRYPT_UWAGI } from './sesja-uwaga.mjs';
 import { skladajWidok, SKRYPT_ZAKRESU } from './sesja-widok.mjs';
 
 const args = process.argv.slice(2);
@@ -35,7 +35,7 @@ const zakladki = tabs.map(([n, f]) => {
 });
 const panels = zakladki.flatMap((z) => z.widoki);
 const glowa = [...new Set(panels.flatMap((p) => p.glowa.split('\n')).filter(Boolean))].join('\n');
-const widok = (p, i, ukryty) => `<div data-widok="${i}"${p.klasa ? ` class="${esc(p.klasa)}"` : ''}${ukryty ? ' hidden' : ''}>\n${p.body}\n</div>`;
+const widok = (p, i, ukryty) => `<div data-widok="${i}"${p.uwaga ? ` data-liczba="${p.uwaga.liczba}"` : ''}${p.klasa ? ` class="${esc(p.klasa)}"` : ''}${ukryty ? ' hidden' : ''}>\n${p.body}\n</div>`;
 let nr = 0;
 const tresc = bezPrzywracania(zakladki.map((z, n) => {
   const od = nr; nr += z.widoki.length;
@@ -83,6 +83,7 @@ addEventListener('message',(e)=>{const m=e.data;if(!m||m.type!=='lavish:queuedAn
 document.querySelectorAll('[data-lavish-w-kolejce]').forEach((el)=>el.removeAttribute('data-lavish-w-kolejce'));
 for(const s of Array.isArray(m.selectors)?m.selectors:[]){try{document.querySelectorAll(String(s)).forEach((el)=>el.setAttribute('data-lavish-w-kolejce',''))}catch(_){}}});
 const h=decodeURIComponent(location.hash.slice(1)),k=bs.findIndex(b=>b.dataset.n===h);show(k>=0?k:0);
+${SKRYPT_UWAGI}
 ${panels.map((p) => p.js).join('\n')}
 window.lavish?.setDocumentMeta?.({title:${JSON.stringify(title)}});
 </script></body></html>`;

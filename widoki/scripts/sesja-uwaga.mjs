@@ -39,6 +39,18 @@ export function uwagaWidoku(html, plik, plany) {
 /** Sam powód (zgodność wstecz). */
 export const powodUwagi = (html, plik, plany) => uwagaWidoku(html, plik, plany)?.powod ?? null;
 
-export const STYL_UWAGI = `nav.sesja-zakladki button.uwaga{background:#c62828;color:#fff;font-weight:600}
+// Wybór w bloku zatwierdzenia planu (fieldset[data-zatwierdzenie]: „Zatwierdzam plan” / „Nie zatwierdzam”) od razu zdejmuje
+// liczbę widoku z zakładki: ruch jest po stronie agenta. Po F5 pasek przywraca niewysłany wybór, stąd ponowne liczenie.
+export const SKRYPT_UWAGI = `(()=>{const licz=()=>document.querySelectorAll('section[data-zakladka]').forEach((s)=>{
+const b=document.querySelector('nav.sesja-zakladki button[data-i="'+s.dataset.zakladka+'"]');if(!b)return;let n=0;
+s.querySelectorAll(':scope > [data-widok][data-liczba]').forEach((w)=>{const ok=!!w.querySelector('[data-zatwierdzenie] input[type=radio]:checked');
+const o=s.querySelector('option[value="'+w.dataset.widok+'"]');if(o)o.textContent=o.textContent.replace(/^● \\(\\d+\\) /,'');
+if(o&&!ok)o.textContent='● ('+w.dataset.liczba+') '+o.textContent;if(!ok)n+=+w.dataset.liczba});
+b.textContent=b.dataset.n+(n?' ('+n+')':'');b.classList.toggle('uwaga',n>0)});
+document.addEventListener('change',(e)=>{if(e.target.closest?.('[data-zatwierdzenie]'))licz()});setTimeout(licz,800)})();`;
+
+export const STYL_UWAGI = `[data-zatwierdzenie] .powod{display:none}
+[data-zatwierdzenie]:has(input[value="nie zatwierdzam"]:checked) .powod{display:block}
+nav.sesja-zakladki button.uwaga{background:#c62828;color:#fff;font-weight:600}
 nav.sesja-zakladki button.uwaga::before{content:"● "}
 nav.sesja-zakladki button.uwaga[aria-selected=true]{background:#c62828;box-shadow:inset 0 -3px 0 #fff}`;
