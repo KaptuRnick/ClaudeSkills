@@ -52,7 +52,7 @@ Domknięcie · Zasady
 - Brak buildu | komenda (dokładna), wymagania (np. wolny RAM), weryfikacja, gdzie skopiować artefakt
 
 ## Makieta
-- [Aplikacja z interfejsem: komenda generująca aktualną makietę HTML i ścieżka wyniku (wsad do Claude Design); uruchamiana przy każdym końcu sesji. Bez interfejsu: `brak (powód)`.]
+- [Opcjonalna, sesja domyślnie ją proponuje (Andrzej 2026-12-18). Aplikacja z interfejsem: komenda generująca aktualną makietę HTML i ścieżka wyniku (wsad do Claude Design); uruchamiana przy każdym końcu sesji. Bez interfejsu albo gdy Andrzej nie chce: `brak (powód)`.]
 
 ## Wydanie
 - Notatki do wydania: brak | gdzie, limit znaków, styl · Wdrożenie przy końcu sesji: brak | komenda (dokładna)

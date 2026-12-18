@@ -118,8 +118,8 @@ odpowiedzi jest błędem skilla. Jeśli cel podał już w poleceniu, tabela i ta
 7. **„ok” = GO (decyzja Andrzeja 2026-11-18):** „ok” przy punkcie listy „Do sprawdzenia” to `prod-go` elementu, którego
    dotyczy. Element dostaje `prod-go`, gdy wszystkie jego punkty mają „ok”; uwaga albo „ok, ale…” → zostaje `prod-nogo`
    i wraca na listę po poprawce. Status wpisz do rejestru od razu i wgraj z najbliższym wgraniem na test.
-   Zmiany niewidoczne (`ukryta`) checkpoint oznacza `prod-go` sam, bez „ok” (decyzja Andrzeja 2026-11-21), chyba że
-   Andrzej wprost da im nogo albo uwagę.
+   Zmiany niewidoczne (`ukryta`) też: `prod-go` dopiero po „ok” przy ich własnym punkcie, bez automatycznej zgody
+   (Andrzej 2026-12-18, zastępuje decyzję z 2026-11-21). Logika na produkcji bez sprawdzenia to najdroższy błąd.
 8. `prod-nogo` nie znika z testu: przechodzi na kolejne sesje z czerwoną obwódką, aż checkpoint da `prod-go`.
    **Zapowiedzi „wkrótce” tylko na teście (Andrzej 2026-12-03):** wszystko, co zapowiada niedziałającą funkcję (kafelek, widok,
    zakładka, karta, przycisk), ma w

@@ -36,7 +36,7 @@ sesji**: tagi i bazy działają bez zmian. Na końcu zaproponuj poprawkę słown
 - [ ] 6. Artefakt + notatki do wydania OD RAZU; zamrożenie kodu
 - [ ] 7. Backlog: wydane usunięte, nowe dopisane
 - [ ] 8. Dokumentacja zgodna z kodem i decyzjami + changelog + dziennik / pamięć
-- [ ] 8a. Makieta (czysty HTML, bez JS) wygenerowana z kodu wydania na wzorcu i dodana do commita (albo: zbudowana od zera, albo: brak UI)
+- [ ] 8a. Makieta (czysty HTML, bez JS) wygenerowana z kodu wydania na wzorcu i dodana do commita (albo: zbudowana od zera na „tak”, albo: pominięta, bo sekcja ma `brak (…)` / Andrzej powiedział „nie” / brak UI)
 - [ ] 9. Commit + tag + push / wdrożenie wg kontraktu i weryfikacja produkcji (makieta w commicie; nie przeszła → plan powrotu)
 - [ ] 9b. Czynności po wdrożeniu z kontraktu (np. zgłoszenia wydanych wpisów → „Wdrożone”; albo: brak)
 - [ ] 10. Rejestr wgrany na test (zielone obwódki znikają, czerwone zostają)
@@ -53,7 +53,8 @@ i planowanymi `prod-go`, `../sprint-start/reference/znaczniki.md` → Podgląd p
 to, co wyjdzie; projekt bez podglądu → powiedz to i dopisz wpis do backlogu. Potem **jedno** pytanie i czekaj
 (Andrzej 2026-12-17): „Wydaję: N wchodzi, M wycofanych. Lecimy? (tak / nie)”. W tym samym pytaniu: wpisy „bez
 przełącznika” (migracja, dane), wycofanie elementu bez przełącznika (potrzebny rewert), zmiany odłożone przez zasady
-danych testu. Brak sekcji **Znaczniki** (mechanizmu nie ma) → nie da się wydać części: pytanie brzmi „wydać wszystko
+danych testu. Projekt ma UI, a kontrakt nie ma sekcji **Makieta** → dopisz pod pytaniem osobną linię „Makiety jeszcze
+nie ma: zbudować? (proponuję tak)”; odpowiedź o makietę nie wstrzymuje wydania (krok 8a). Brak sekcji **Znaczniki** (mechanizmu nie ma) → nie da się wydać części: pytanie brzmi „wydać wszystko
 czy nic?”, przy `nogo` w planie z ostrzeżeniem. Bez „tak” → stop; nic jeszcze nie zmieniono.
 
 **3.** Rejestr: `prod-go` (bez `wkrotce`) → `prod` + `naProdukcji: true` + `wydane: <data>`; wycofane → `naProdukcji: false` (status
@@ -86,10 +87,12 @@ sesji; plik decyzji nie zastępuje speca.
 4. Changelog (wchodzi / wycofane), dziennik, pamięć. Wszystko do commita wydania, przed tagiem. Brak wskazanego speca
    → załóż albo zapytaj, gdzie ma być.
 
-**8a. Makieta: bezwarunkowo, brama blokująca.** Makieta = **czysty HTML bez JavaScriptu**: każdy ekran i okno aplikacji
+**8a. Makieta: opcjonalna, ale domyślnie proponowana; z sekcją w kontrakcie brama blokująca** (Andrzej 2026-12-18:
+„lepiej chyba widzieć”; sekcja z `brak (…)` nie jest bramą). Makieta = **czysty HTML bez JavaScriptu**: każdy ekran i okno aplikacji
 jako statyczny zrzut ze stylami. Plik, który dopiero w przeglądarce rysuje ekrany skryptem, nie jest makietą: agent ani
 pandoc nie wyczytają z niego tekstu (Andrzej 2026-11-19). Krok idzie po ostatniej zmianie kodu sesji (po buildzie; nie
-łamie zamrożenia, bo makieta nie jest kodem) i nie pomijasz go, nawet gdy sesja „nie ruszała UI”.
+łamie zamrożenia, bo makieta nie jest kodem). Gdy kontrakt ma sekcję **Makieta** z komendą, nie pomijasz go, nawet gdy
+sesja „nie ruszała UI”.
 
 **Makieta istnieje** (kontrakt ma sekcję **Makieta** z komendą) → uruchom komendę dokładnie. Generator korzysta z
 zapisanego **wzorca** (wypełniony stan danych przykładowych + lista ekranów w repo), więc trwa minuty, nie godziny.
@@ -101,7 +104,10 @@ zapisanego **wzorca** (wypełniony stan danych przykładowych + lista ekranów w
    frontu; inaczej wygenerowała się stara wersja, ustal przyczynę i popraw.
 4. Sesja dodała ekran, zakładkę albo okno, a lista ekranów generatora go nie ma → dopisz wpis i wygeneruj ponownie.
 
-**Makiety nie ma** (projekt ma UI, a kontrakt nie ma sekcji **Makieta**) → zbuduj ją raz, potem zostaje jako wzorzec:
+**Makiety nie ma** (projekt ma UI, a kontrakt nie ma sekcji **Makieta**) → propozycja poszła w kroku 2 osobną linią.
+„Nie” → wpisz do `SPRINT.md` sekcję **Makieta** z `brak (Andrzej
+<data>: nie)`, żeby kolejne sesje nie pytały znowu, i odnotuj w domknięciu „bez makiety (decyzja Andrzeja)”. Sekcja
+z `brak (…)` → krok pomijasz bez pytania. „Tak” → zbuduj ją raz, potem zostaje jako wzorzec:
 1. Generator w repo (np. `bin/makieta.sh` + skrypt w narzędziach frontu): aplikacja na danych przykładowych w przeglądarce
    bez okna (Playwright), droga do każdego ekranu i okna, zrzut widocznego DOM bez skryptów, ukrytych elementów i
    atrybutów `on*`, z wpisanymi wartościami pól; style z arkuszy strony; grafiki (SVG, obrazki) do CSS jako tło, żeby
@@ -135,7 +141,7 @@ go i obwódkę i znikają z panelu „Zmiany”; zostają tylko `prod-nogo` (cze
 „Zmiany · 0” na zielono, a na ekranach nie ma żadnych ramek — nowa sesja zaczyna od czystej karty.
 
 **11. Domknięcie:** **weszło na produkcję** (po punkcie, z kodem) · **wycofane z produkcji** · **czeka w teście (nogo)**
-· zgłoszenia oznaczone „Wdrożone” (krok 9b) · zaktualizowane dokumenty (plik: co zmieniono) · makieta (plik, liczba ekranów, commit; albo „zbudowana od zera” / „brak UI”) · **przełączniki do sprzątnięcia**:
+· zgłoszenia oznaczone „Wdrożone” (krok 9b) · zaktualizowane dokumenty (plik: co zmieniono) · makieta (plik, liczba ekranów, commit; albo „zbudowana od zera” / „bez makiety (decyzja Andrzeja)” / „brak UI”) · **przełączniki do sprzątnięcia**:
 wpisy `prod` z `wydane` starszym niż trzecie od końca wydanie, lista z kodami i jedna propozycja („posprzątaj znaczniki”
 usuwa ich przełączniki i wpisy; decyduje Andrzej) · pełna tabela backlogu. Bez listy „Do sprawdzenia” (sprawdzono na
 teście); wyjątek: `brak` w sekcji **Środowisko testowe** → lista „co przetestować” po wydaniu. Nie pytaj „co dalej”.
