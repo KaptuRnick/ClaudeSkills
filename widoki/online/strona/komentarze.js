@@ -1,7 +1,7 @@
 // Komentarze w kopii online: pole uwagi przy każdym punkcie i decyzji oraz tryb „Komentuj” (stuknij dowolny element).
 // Niewysłane wpisy i przełączniki „OK” przeżywają zamknięcie karty (localStorage).
 (() => {
-  const KLUCZ = `widoki-online@${window.widokiProjekt}`, { selektor } = window.widokiOnline;
+  const KLUCZ = `widoki-online@${window.widokiProjekt}`, { selektor, karta } = window.widokiOnline;
   const wez = () => { try { return JSON.parse(localStorage.getItem(KLUCZ)) ?? {}; } catch { return {}; } };
   const stan = { pola: {}, zaznaczone: {}, komentarze: [], ...wez() };
   const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(stan)); } catch { /* bez pamięci działa dalej */ } };
@@ -65,15 +65,16 @@
     const inne = () => stan.komentarze.filter((c) => c.selektor !== s);
     okno.querySelector('blockquote').textContent = wycinek.slice(0, 120);
     tresc.value = stan.komentarze.find((c) => c.selektor === s)?.tekst ?? '';
-    const koniec = (tekst) => { stan.komentarze = tekst ? [...inne(), { selektor: s, wycinek, tekst }] : inne(); zapisz(); obwiedz(); okno.close(); };
+    const gdzie = karta(e.target);   // przy kliknięciu: nowa wersja strony mogłaby już nie mieć tej karty
+    const koniec = (tekst) => { stan.komentarze = tekst ? [...inne(), { selektor: s, karta: gdzie, wycinek, tekst }] : inne(); zapisz(); obwiedz(); okno.close(); };
     okno.querySelector('[data-ok]').onclick = () => koniec(tresc.value.trim());
     okno.querySelector('[data-usun]').onclick = () => koniec('');
     okno.showModal(); tresc.focus();
   }, true);
 
   window.widokiOnline.wlasne = () => [
-    ...uwagi.filter((u) => u.t.value.trim()).map((u) => ({ tekst: `${u.opis}: ${u.t.value.trim()}`, tag: 'komentarz', opis: czysty(u.k.querySelector('.akcja')?.textContent), selektor: selektor(u.k) })),
-    ...stan.komentarze.map((c) => ({ tekst: c.tekst, tag: 'komentarz', opis: c.wycinek, selektor: c.selektor })),
+    ...uwagi.filter((u) => u.t.value.trim()).map((u) => ({ tekst: `${u.opis}: ${u.t.value.trim()}`, tag: 'komentarz', opis: czysty(u.k.querySelector('.akcja')?.textContent), selektor: selektor(u.k), karta: karta(u.k) })),
+    ...stan.komentarze.map((c) => ({ tekst: c.tekst, tag: 'komentarz', opis: c.wycinek, selektor: c.selektor, karta: c.karta ?? '' })),
   ];
   window.widokiOnline.poWysylce = () => {
     uwagi.forEach((u) => { u.t.value = ''; });

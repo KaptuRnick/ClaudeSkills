@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Odbiór odpowiedzi ze strony projektu: POST JSON {wiadomosci: [{tekst, tag, opis, selektor}]} → kolejka projektu, którą
+// Odbiór odpowiedzi ze strony projektu: POST JSON {wiadomosci: [{tekst, tag, opis, selektor, karta}]} → kolejka projektu, którą
 // zabiera usługa widoki-odbior (online/odbior.sh) do koordynatora. Bez hasła (D24), z limitem wysyłek z jednego adresu.
 // 204 przyjęte · 400 zła treść · 405 zła metoda · 413 za duże · 429 za dużo wysyłek · 503 kolejka pełna.
 $dom = __DIR__ . '/../../../widoki/';

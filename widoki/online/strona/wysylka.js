@@ -19,11 +19,26 @@
     return czesci.join(' > ');
   };
 
+  /** Ścieżka od zakładki do miejsca, np. „Obiekty (2) › Okładka, wariant B › Widoki › Okładka 9:16”: przy każdym przodku
+   * jego własny nagłówek (dziecko h1–h4, nagłówek w header lub summary, podpis figury) albo aria-label. Odbiór wpisuje ją
+   * do paczki, żeby przy dwóch podobnych kartach było wiadomo, której dotyczy komentarz. */
+  const karta = (el) => {
+    const czesci = [];
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const h = e.querySelector(':scope > :is(h1, h2, h3, h4, figcaption), :scope > :is(header, summary) :is(h1, h2, h3, h4)');
+      const t = (h?.textContent ?? e.getAttribute('aria-label') ?? '').replace(/\s+/g, ' ').trim().slice(0, 120);
+      if (t && t !== czesci[0]) czesci.unshift(t);
+    }
+    return czesci.join(' › ').slice(-480);
+  };
+
   let kolejka = [];
   const status = (t) => setTimeout(() => { const s = document.querySelector('#wyslij-wszystko [role=status], form[data-cala-strona] [role=status]'); if (s) s.textContent = t; });
-  window.widokiOnline = { selektor, wlasne: () => [], poWysylce: () => {} };   // komentarze.js podmienia obie funkcje
+  window.widokiOnline = { selektor, karta, wlasne: () => [], poWysylce: () => {} };   // komentarze.js podmienia obie funkcje
   window.lavish = {
-    queuePrompt(tekst, o = {}) { kolejka.push({ tekst, tag: o.tag ?? '', opis: o.text ?? '', selektor: o.element ? selektor(o.element) : '' }); },
+    queuePrompt(tekst, o = {}) {
+      kolejka.push({ tekst, tag: o.tag ?? '', opis: o.text ?? '', selektor: o.element ? selektor(o.element) : '', karta: o.element ? karta(o.element) : '' });
+    },
     async sendQueuedPrompts() {
       const wszystko = [...window.widokiOnline.wlasne(), ...kolejka];
       kolejka = [];   // przy błędzie pola zostają na stronie i wrócą przy następnej próbie

@@ -6,7 +6,7 @@ final class Kolejka
 {
     public const LIMIT_WYSYLKI = 102400;
     private const LIMIT_PLIKU = 4194304;
-    private const POLA = ['tekst' => 60000, 'tag' => 60, 'opis' => 1000, 'selektor' => 500];
+    private const POLA = ['tekst' => 60000, 'tag' => 60, 'opis' => 1000, 'selektor' => 500, 'karta' => 500];
 
     public function __construct(private readonly string $dom)
     {

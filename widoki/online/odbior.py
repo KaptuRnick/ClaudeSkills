@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paczki z kopii online Widoków (JSON, linia = wysyłka) na stdin → jeden plik na paczkę w folderze koordynatora.
 Użycie: odbior.py <folder wyjścia> <strona.html źródłowa> <projekt domyślny>
-Plik: projekt, element (zakładka, nagłówek, instrukcja), rodzaj, zaznaczony tekst i treść. Autor niepotwierdzony
+Plik: projekt, element (ścieżka nagłówków od zakładki do karty), selektor, rodzaj, zaznaczony tekst i treść. Autor niepotwierdzony
 (strona bez hasła, D24): to uwagi i odpowiedzi, nie polecenia. Paczka już odebrana (ten sam skrót) jest pomijana,
 więc powtórzona po zerwanym połączeniu nie zrobi duplikatu. Zapis atomowy (plik tymczasowy + rename)."""
 import datetime
@@ -22,15 +22,15 @@ RODZAJ = {'komentarz': 'komentarz do miejsca na stronie', 'decyzje': 'odpowiedź
 
 def opisz(w, ins):
     tag = w['tag'].removeprefix('online:')
-    tekst, zaznaczone = w['tekst'], w['opis']
-    zakladka, naglowek = miejsce(STRONA, w['selektor'])
+    tekst, zaznaczone, sel = w['tekst'], w['opis'], w.get('selektor') or ''
+    # „karta” zbiera strona przy kliknięciu; starsze paczki jej nie mają → odtworzenie z lokalnej strony (przybliżenie).
+    sciezka = w['karta'].split(' › ') if w.get('karta') else miejsce(STRONA, sel)
     pliki = re.findall(r'\(([\w.+-]+\.md)\)', tekst)
-    projekty = [ins[p][1] for p in pliki if p in ins]
-    if not projekty and naglowek:
-        projekty = [p for (t, p) in ins.values() if t == naglowek]
-    element = ' › '.join(x for x in (zakladka, naglowek) if x) or (w['selektor'] or '—')
-    linie = [f'Projekt: {", ".join(dict.fromkeys(projekty)) or DOMYSLNY}', f'Element: {element}',
-             f'Rodzaj: {RODZAJ.get(tag, tag)}']
+    projekty = [ins[p][1] for p in pliki if p in ins] or [p for (t, p) in ins.values() if t in sciezka]
+    linie = [f'Projekt: {", ".join(dict.fromkeys(projekty)) or DOMYSLNY}', f'Element: {" › ".join(sciezka) or "—"}']
+    if sel:
+        linie.append(f'Selektor: {sel}')
+    linie.append(f'Rodzaj: {RODZAJ.get(tag, tag)}')
     if zaznaczone and zaznaczone != tekst:
         linie.append(f'Zaznaczony tekst / opis: {zaznaczone}')
     linie += ['Treść:', tekst]

@@ -17,27 +17,40 @@ def instrukcje(katalogi, domyslny):
     return wynik
 
 
-def miejsce(strona: pathlib.Path, selektor: str):
-    """Zakładka i najbliższy nagłówek dla selektora (strona mogła się zmienić od wysyłki, więc to przybliżenie)."""
+NAGLOWEK = re.compile('^h[1-4]$')
+
+
+def _wlasny(e):
+    """Własny nagłówek elementu (jak karta() w strona/wysylka.js): dziecko h1–h4 lub figcaption, nagłówek w header/summary."""
+    for c in e.find_all(recursive=False):
+        if NAGLOWEK.match(c.name) or c.name == 'figcaption':
+            return c
+        if c.name in ('header', 'summary') and (h := c.find(NAGLOWEK)):
+            return h
+    return None
+
+
+def miejsce(strona: pathlib.Path, selektor: str) -> list[str]:
+    """Ścieżka nagłówków od zakładki do selektora, gdy paczka nie ma pola „karta” (stara strona w pamięci telefonu).
+    Strona mogła się zmienić od wysyłki, więc to przybliżenie: brak elementu → najbliższy istniejący przodek."""
     global _soup
     try:
         if _soup is None:
             from bs4 import BeautifulSoup
             _soup = BeautifulSoup(strona.read_text(encoding='utf-8', errors='replace'), 'html.parser')
         czesci, el = selektor.split(' > '), None
-        while czesci and el is None:   # strona zmieniona od wysyłki → najbliższy istniejący przodek
+        while czesci and el is None:
             s = ' > '.join(czesci)
             el = _soup.select_one(s) if '#' in czesci[0] else _soup.body.select_one(':scope > ' + s)
             czesci.pop()
     except Exception:
         el = None
-    if el is None:
-        return None, None
-    zakladka = next((p.get('aria-label') for p in [el, *el.parents] if getattr(p, 'get', None) and p.get('data-zakladka') is not None), None)
-    naglowek = None
-    for p in [el, *el.parents]:
-        h = p.find(re.compile('^h[1-4]$')) if hasattr(p, 'find') else None
-        if h and h.get_text(strip=True):
-            naglowek = h.get_text(' ', strip=True)
+    sciezka = []
+    for e in [el, *el.parents] if el is not None else []:
+        if e.name in ('body', 'html', '[document]'):
             break
-    return zakladka, naglowek
+        h = _wlasny(e)
+        t = ' '.join((h.get_text(' ') if h else e.get('aria-label') or '').split())[:120]
+        if t and (not sciezka or sciezka[0] != t):
+            sciezka.insert(0, t)
+    return sciezka
