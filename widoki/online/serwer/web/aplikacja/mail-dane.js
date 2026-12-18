@@ -57,5 +57,6 @@
   const coJakis = () => { if (document.visibilityState === 'visible') M.odswiez(); };
   document.addEventListener('visibilitychange', coJakis);
   setInterval(coJakis, CO_ILE_MS);
-  setTimeout(coJakis, 0);   // po załadowaniu pozostałych skryptów, żeby słuchały pierwszego zdarzenia
+  // Pierwsze pobranie dopiero po wszystkich skryptach strony, żeby zakładka i pasek słuchały już pierwszego zdarzenia.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', coJakis); else setTimeout(coJakis, 0);
 })();
