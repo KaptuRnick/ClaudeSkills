@@ -100,8 +100,10 @@ odpowiedzi jest błędem skilla. Jeśli cel podał już w poleceniu, tabela i ta
    od 1 kolejno (18, 24 → 18, 19) i numery przestają zgadzać się z widokiem (Andrzej 2026-11-23).
    Tę samą listę zapisz narzędziem Write do `docs/html/sessions/do-sprawdzenia.json` (format: skill `widoki` → „Po wgraniu na test”;
    projekt bez linii „Zrzuty” w `SPRINT.md`: `.md`). Zapis robi zrzuty i karty w zakładce „Do sprawdzenia” (hooki `widoki` tego pilnują).
-   **Zmiany ukryte też (Andrzej 2026-11-23):** każda zmiana `ukryta` ma swój punkt: co się zmieniło, jak to sprawdzić, a gdy
-   się nie da, zdanie reguły silnika do potwierdzenia („NN tak ma działać”). Nie tylko to, co widać w UI.
+   **Zmiany ukryte też (Andrzej 2026-11-23, 2026-12-18):** każda zmiana `ukryta` ma swój punkt: co się zmieniło po ludzku
+   (co Andrzej zauważy, bez nazw funkcji i plików), jak to sprawdzić, **link do miejsca na teście, gdzie widać skutek**
+   (`gdzie`), a gdy się nie da sprawdzić, zdanie reguły silnika do potwierdzenia („NN tak ma działać”). W Widokach karta
+   ukrytej ma „OK” i „Nie”. Nie tylko to, co widać w UI.
 4. Uwagi użytkownika → poprawki → ponowne wgranie → nowa lista (tylko punkty, których dotyczyła poprawka).
    **Niesprawdzone zawsze w całości:** w każdej odpowiedzi, w której jest lista „Do sprawdzenia”, wypisz WSZYSTKIE punkty,
    które użytkownik jeszcze nie potwierdził (także z poprzednich wgrań), a nie tylko nowe. Odhaczone usuwaj dopiero po
@@ -120,6 +122,7 @@ odpowiedzi jest błędem skilla. Jeśli cel podał już w poleceniu, tabela i ta
    i wraca na listę po poprawce. Status wpisz do rejestru od razu i wgraj z najbliższym wgraniem na test.
    Zmiany niewidoczne (`ukryta`) też: `prod-go` dopiero po „ok” przy ich własnym punkcie, bez automatycznej zgody
    (Andrzej 2026-12-18, zastępuje decyzję z 2026-11-21). Logika na produkcji bez sprawdzenia to najdroższy błąd.
+   „NIE” przy ukrytej (Widoki: „NIE (ukryte, nie wydawać): NN”) → zostaje `prod-nogo`; zapytaj, co zmienić.
 8. `prod-nogo` nie znika z testu: przechodzi na kolejne sesje z czerwoną obwódką, aż checkpoint da `prod-go`.
    **Zapowiedzi „wkrótce” tylko na teście (Andrzej 2026-12-03):** wszystko, co zapowiada niedziałającą funkcję (kafelek, widok,
    zakładka, karta, przycisk), ma w

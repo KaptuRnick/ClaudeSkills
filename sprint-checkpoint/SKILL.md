@@ -44,6 +44,9 @@ sprawdzić albo zdanie reguły do potwierdzenia) ma „ok”. Ukryta bez punktu 
 dopisz go do listy „Do sprawdzenia” (`../sprint-start/SKILL.md`, pkt 3). Ukryta bez „ok” → `prod-nogo`, a pod tabelą nazwij ją w jednym
 pytaniu („#42 rabat od netto: wydajemy?”); tak samo `ukryta` z wcześniejszych sesji. Pozostałe wpisy `prod-nogo` z
 wcześniejszych sesji zostają `nogo`, chyba że Andrzej potwierdził je w tej.
+**Ukryte po nazwie (Andrzej 2026-12-18, 0152):** pod tabelą osobny blok „Zmiany ukryte”, po wierszu na każdą niewydaną
+`ukryta`: kod i nazwa · co zmienia, po ludzku (z punktu „Do sprawdzenia”) · link do miejsca na teście · „ok” / „nie” /
+„czeka na Twoje ok”. Andrzej ma wiedzieć, co zatwierdza, bez otwierania rejestru.
 Zmiana „bez przełącznika” (migracja, dane) → osobny wiersz z ostrzeżeniem. Pod tabelą jedno pytanie: „Potwierdzasz czy
 zmieniasz?” Andrzej może też oznaczyć `prod-nogo` element już wydany (`prod`) — wtedy `naProdukcji: true`, a koniec
 sesji go wycofa. Element wydany bez przełącznika → powiedz, że wycofanie wymaga rewertu, i dopisz zadanie do backlogu.

@@ -82,10 +82,11 @@ Widok ma pokazywać, nie opisywać (Andrzej 2026-11-23). Po każdym wgraniu na t
   { "nr": 2, "kod": "#124a", "akcja": "Stuknij „Menu ›”", "wynik": "Otwiera się Menu",
     "zrzut": { "ekran": "<ekran startowy skryptu projektu>", "przed": [{ "kliknij": "<sel>" }], "wskaz": "<sel do obwiedzenia>",
                "akcja": [{ "kliknij": "<sel>" }], "po": true } },
-  { "nr": 11, "kod": "#124d", "ukryta": true, "akcja": "<nazwa zmiany>", "zmiana": "<co się zmieniło>", "jak": "<jak sprawdzić>",
+  { "nr": 11, "kod": "#124d", "ukryta": true, "akcja": "<nazwa zmiany>", "zmiana": "<co się zmieniło, po ludzku>", "jak": "<jak sprawdzić>",
+    "gdzie": "<adres na teście, pod którym widać skutek>", "gdzieOpis": "<krótka nazwa miejsca, np. koszyk na teście>",
     "regula": "<zdanie reguły silnika do potwierdzenia>" } ] }
 ```
-**Każdy punkt ma opis (Andrzej 2026-12-03):** zwykły punkt zawsze z niepustym `wynik` („Ma być: …”), zmiana ukryta z `"ukryta": true` i polami `zmiana`, `jak`, `regula`. Punkt bez opisu nie ma sensu: karta dostaje czerwone ostrzeżenie „Brak opisu”, a generator wypisuje numery na stderr (punkt z `zmiana` bez `wynik` rysuje się jako ukryty także bez flagi).
+**Każdy punkt ma opis (Andrzej 2026-12-03):** zwykły punkt zawsze z niepustym `wynik` („Ma być: …”), zmiana ukryta z `"ukryta": true` i polami `zmiana`, `jak`, `gdzie`, `regula`. **Ukryta zmiana tylko po zatwierdzeniu (Andrzej 2026-12-18, 0152):** `zmiana` po ludzku, czyli co Andrzej zauważy (kwota, kolejność, komunikat), bez nazw funkcji i plików; `gdzie` to link do miejsca na teście, w którym widać skutek (bez niego karta pokazuje adres całego testu, a generator wypisuje numer na stderr). Karta ukrytej ma dwa przełączniki, „OK” i „Nie”, które się wykluczają; wiadomość dostaje linię „NIE (ukryte, nie wydawać): NN”, a punkt zostaje `prod-nogo` i agent pyta, co zmienić. Punkt bez opisu nie ma sensu: karta dostaje czerwone ostrzeżenie „Brak opisu”, a generator wypisuje numery na stderr (punkt z `zmiana` bez `wynik` rysuje się jako ukryty także bez flagi).
 - **Decyzje mają własną zakładkę i nie powtarzają się nigdzie indziej** (Andrzej 2026-12-16: „Decyzję to osobna kategoria rozważań i ma mieć własną osobną zakładkę i nigdzie indziej się nie powtarzać”). Każde pytanie do Andrzeja (z planu, z backlogu, decyzje agentów) idzie tylko do `docs/html/sessions/decyzje.json`:
   ```json
   { "decyzje": [ { "id": "P1", "pytanie": "…", "kontekst": "o co chodzi, zrozumiale bez czytania planu", "ostrzezenie": "np. kasuje dane na produkcji: co dokładnie zniknie",

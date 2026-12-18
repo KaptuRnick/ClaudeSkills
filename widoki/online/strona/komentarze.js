@@ -16,9 +16,9 @@
     t.value = stan.pola[klucz] ?? '';
     t.addEventListener('input', () => { if (t.value.trim()) stan.pola[klucz] = t.value; else delete stan.pola[klucz]; zapisz(); });
     div.replaceChildren(t); div.classList.add('wo-uwaga');
-    for (const p of k.querySelectorAll('.odp-ok, input[type=radio]')) {
+    for (const p of k.querySelectorAll('.odp-ok, .odp-nie, input[type=radio]')) {
       p.dataset.nieWysylaj = '';   // wysyła je formularz listy; pasek dołożyłby je drugi raz
-      const kp = `${klucz}|${p.value}`;
+      const kp = `${klucz}|${p.matches('.odp-nie') ? 'nie' : p.value}`;   // „OK” i „Nie” mają tę samą wartość „on”
       if (stan.zaznaczone[kp]) p.checked = true;
       p.addEventListener('change', () => {
         for (const x of Object.keys(stan.zaznaczone)) if (x.startsWith(`${klucz}|`)) delete stan.zaznaczone[x];

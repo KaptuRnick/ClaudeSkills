@@ -50,7 +50,9 @@ zmiany → nie wciągaj, zgłoś.
 **2. Plan wydania** z rejestru, trzy listy: **wchodzi** (`prod-go` bez `wkrotce: true`; zapowiedzi „wkrótce” nigdy nie wychodzą na produkcję, `../sprint-start/reference/znaczniki.md`), **wycofane** (`prod-nogo` z `naProdukcji: true`),
 **czeka** (`prod-nogo`, nigdy niewydane). Dołóż link do **podglądu „jak na produkcji”** (test z włączonymi tylko `prod`
 i planowanymi `prod-go`, `../sprint-start/reference/znaczniki.md` → Podgląd produkcji), żeby Andrzej przeklikał dokładnie
-to, co wyjdzie; projekt bez podglądu → powiedz to i dopisz wpis do backlogu. Potem **jedno** pytanie i czekaj
+to, co wyjdzie; projekt bez podglądu → powiedz to i dopisz wpis do backlogu. **Zmiany ukryte po nazwie** (Andrzej
+2026-12-18, 0152): w liście „wchodzi” i „czeka” każda `ukryta` z kodem, nazwą, opisem po ludzku i linkiem do miejsca na
+teście; do „wchodzi” trafia tylko ukryta z „ok” przy jej punkcie (`../sprint-start/SKILL.md`, pkt 7). Potem **jedno** pytanie i czekaj
 (Andrzej 2026-12-17): „Wydaję: N wchodzi, M wycofanych. Lecimy? (tak / nie)”. W tym samym pytaniu: wpisy „bez
 przełącznika” (migracja, dane), wycofanie elementu bez przełącznika (potrzebny rewert), zmiany odłożone przez zasady
 danych testu. Projekt ma UI, a kontrakt nie ma sekcji **Makieta** → dopisz pod pytaniem osobną linię „Makiety jeszcze
@@ -140,7 +142,7 @@ W domknięciu wypisz, które zgłoszenia dostały status (albo „brak zgłosze�
 go i obwódkę i znikają z panelu „Zmiany”; zostają tylko `prod-nogo` (czerwone). Sprawdź: bez `nogo` panel pokazuje
 „Zmiany · 0” na zielono, a na ekranach nie ma żadnych ramek — nowa sesja zaczyna od czystej karty.
 
-**11. Domknięcie:** **weszło na produkcję** (po punkcie, z kodem) · **wycofane z produkcji** · **czeka w teście (nogo)**
+**11. Domknięcie:** **weszło na produkcję** (po punkcie, z kodem; ukryte z opisem po ludzku) · **wycofane z produkcji** · **czeka w teście (nogo)**
 · zgłoszenia oznaczone „Wdrożone” (krok 9b) · zaktualizowane dokumenty (plik: co zmieniono) · makieta (plik, liczba ekranów, commit; albo „zbudowana od zera” / „bez makiety (decyzja Andrzeja)” / „brak UI”) · **przełączniki do sprzątnięcia**:
 wpisy `prod` z `wydane` starszym niż trzecie od końca wydanie, lista z kodami i jedna propozycja („posprzątaj znaczniki”
 usuwa ich przełączniki i wpisy; decyduje Andrzej) · pełna tabela backlogu. Bez listy „Do sprawdzenia” (sprawdzono na

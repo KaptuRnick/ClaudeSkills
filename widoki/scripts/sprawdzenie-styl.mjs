@@ -20,7 +20,7 @@ a{color:#b5552f}code{font:13.5px ui-monospace,monospace;background:#efe9df;paddi
 .opis{padding:12px 16px 0;margin:0}.opis p{margin:4px 0}
 .odp{padding:6px 16px 14px}
 .ma-byc{font-size:17px;font-weight:700;margin:6px 0 10px;line-height:1.35}
-.odp-rzad{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.odp-rzad{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.przelaczniki{display:flex;gap:18px}
 .przel{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;cursor:pointer;user-select:none}
 .przel input{position:absolute;opacity:0;pointer-events:none}
 .przel .tor{position:relative;width:46px;height:26px;border-radius:13px;background:#d8d2c6;transition:background .15s}
@@ -29,6 +29,7 @@ a{color:#b5552f}code{font:13.5px ui-monospace,monospace;background:#efe9df;paddi
 .przel input:focus-visible+.tor{outline:3px solid var(--slate);outline-offset:2px}
 .nie-ok{padding:8px 12px;border:1px dashed #e3a49d;border-radius:8px;color:var(--nie);font-size:13.5px}
 .karta:has(.odp-ok:checked){border-color:#a9c9a4}.karta:has(.odp-ok:checked) .nie-ok{opacity:.45}
+.przel input.odp-nie:checked+.tor{background:var(--nie)}.karta:has(.odp-nie:checked){border-color:#e3a49d}
 .uwagi textarea{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--oat);border-radius:8px;resize:vertical}
 ol.md li{margin:10px 0;padding:10px 12px;background:#fff;border:1px solid var(--oat);border-radius:8px}ol.md li::marker{font-weight:700;color:var(--clay)}
 .uwagi{margin-top:28px;padding:12px 16px;background:#fff;border:1px dashed var(--oat);border-radius:12px}.uwagi h2{font-size:15px;margin:0 0 2px}.uwagi p{margin:0 0 8px;font-size:13px;color:var(--mute)}
