@@ -131,6 +131,9 @@ odpowiedzi jest błędem skilla. Jeśli cel podał już w poleceniu, tabela i ta
    w sprincie; Andrzej 2026-11-24). **Koniec sesji (`end-session`) nigdy z własnej inicjatywy**: tylko na wyraźne polecenie Andrzeja
    („koniec sesji”, `/end-session`, komentarz w widoku). Pytanie o produkcję to nie polecenie wydania. Uwagi z „Dodatkowych uwag”
    trafiają do `BACKLOG.md` w tej samej turze, jak każda uwaga z testów.
+10. **Praca dla koordynatora: melduj sam (Andrzej 2026-12-18, Głosówka 0140).** Gdy zadanie przyszło od sesji koordynatora
+   (SendMessage), melduj mu bez pytania i bez czekania na ponaglenie: start (przyjęcie zadania), postęp co etap (co gotowe,
+   co trwa, ile jeszcze) i koniec (co zrobione, co sprawdzone, co czeka na decyzję). Krótko, po polsku, zwykłymi zdaniami.
 Kontrakt z `brak` w sekcji testu: pkt 2–4 nie obowiązują, lista „co przetestować” przychodzi po wydaniu w końcu sesji.
 
 ## Gdy coś nie pasuje do kontraktu
