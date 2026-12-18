@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // Strona „Pliki dla koordynatora” we wspólnych Widokach (Andrzej 2026-12-18, Głosówka 0151): wybór pliku albo zdjęcie
-// z aparatu, projekt i opis, wysyłka kawałkami do wyslij.php. Odnośnik do niej jest na liście projektów i w pasku projektu.
+// z aparatu, projekt i opis, wysyłka kawałkami do wyslij.php. Zakładka „📎 Pliki” paska aplikacji (aplikacja/pasek.js).
 require __DIR__ . '/../../../widoki/Projekty.php';
 require __DIR__ . '/../../../widoki/Poczekalnia.php';
 $teksty = require __DIR__ . '/../../../widoki/teksty-pliki.php';
@@ -15,10 +15,11 @@ header('Cache-Control: no-cache');
 <meta name="robots" content="noindex,nofollow"><title><?= $e($teksty['tytul']) ?></title>
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../ikony/ikona-192.png">
 <link rel="apple-touch-icon" href="../ikony/apple-touch-icon.png"><meta name="theme-color" content="#141413">
-<link rel="stylesheet" href="pliki.css"></head>
+<link rel="stylesheet" href="../aplikacja/pasek.css"><link rel="stylesheet" href="pliki.css">
+<script>window.widokiZakladka = 'pliki';</script></head>
 <body>
-<header><a href="../"><?= $e($teksty['wroc']) ?></a><h1><?= $e($teksty['tytul']) ?></h1></header>
 <main>
+<h1><?= $e($teksty['tytul']) ?></h1>
 <p class="opis"><?= $e($teksty['opis']) ?></p>
 <label><?= $e($teksty['projekt']) ?>
 <select id="projekt"><option value=""><?= $e($teksty['bez_projektu']) ?></option>
@@ -33,6 +34,9 @@ header('Cache-Control: no-cache');
 <ol id="lista" aria-live="polite" data-max="<?= Poczekalnia::MAX_PLIK ?>"></ol>
 </main>
 <script type="application/json" id="teksty"><?= json_encode($teksty['js'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+<script src="../aplikacja/mail-klucz.js"></script>
+<script src="../aplikacja/mail-dane.js"></script>
+<script src="../aplikacja/pasek.js"></script>
 <script src="wysylanie.js"></script>
 <script src="pliki.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>

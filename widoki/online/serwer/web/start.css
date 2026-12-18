@@ -10,5 +10,6 @@ main { max-width: 760px; margin: 0 auto; padding: 12px; display: grid; gap: 10px
 .projekt span { color: var(--cichy); font-size: 14px; }
 .projekt.uwaga { border-color: var(--uwaga); }
 .projekt.uwaga b { color: var(--uwaga); }
-.pliki { padding: 14px 16px; border-radius: 12px; background: var(--pasek); color: #fff; font-weight: 600; text-decoration: none; text-align: center; }
+.zakladki { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.zakladki a { padding: 14px 16px; border-radius: 12px; background: var(--pasek); color: #fff; font-weight: 600; text-decoration: none; text-align: center; }
 .pusto { color: var(--cichy); }

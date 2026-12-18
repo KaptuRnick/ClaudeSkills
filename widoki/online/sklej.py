@@ -12,7 +12,10 @@ import sys
 import konfig
 
 TU = pathlib.Path(__file__).resolve().parent
-SKRYPTY = ('wysylka.js', 'komentarze.js', 'ukrywanie.js', 'aktualizacja.js', 'instalacja.js', 'projekty.js')
+# Skrypty strony projektu: (katalog, plik). Wspólne z zakładkami Mail i Pliki leżą w serwer/web/aplikacja/ (tam też podawane jako pliki).
+APLIKACJA = TU / 'serwer' / 'web' / 'aplikacja'
+SKRYPTY = ((TU / 'strona', 'wysylka.js'), (TU / 'strona', 'komentarze.js'), (TU / 'strona', 'ukrywanie.js'), (APLIKACJA, 'aktualizacja.js'),
+           (APLIKACJA, 'instalacja.js'), (APLIKACJA, 'mail-klucz.js'), (APLIKACJA, 'mail-dane.js'), (APLIKACJA, 'pasek.js'))
 BAZA = '/widoki/'
 
 
@@ -27,14 +30,14 @@ def main():
     korzen, etap = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2])
     d = konfig.czytaj(korzen)
     s = d['strona'].read_text(encoding='utf-8')
-    czytaj = lambda n: (TU / 'strona' / n).read_text(encoding='utf-8')
+    czytaj = lambda kat, n: (kat / n).read_text(encoding='utf-8')
     zmienne = {'widokiProjekt': d['skrot'], 'widokiNazwa': d['nazwa'], 'widokiBaza': BAZA}
     glowa = ('<script>' + ''.join(f'window.{k}={json.dumps(v, ensure_ascii=False)};' for k, v in zmienne.items()) + '</script>'
              '<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest">'
              '<link rel="icon" href="../ikony/ikona-192.png"><link rel="apple-touch-icon" href="../ikony/apple-touch-icon.png">'
-             '<meta name="theme-color" content="#141413"><style>' + czytaj('styl.css') + '</style>')
+             '<meta name="theme-color" content="#141413"><style>' + czytaj(APLIKACJA, 'pasek.css') + czytaj(TU / 'strona', 'styl.css') + '</style>')
     s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + glowa, s, count=1)
-    skrypty = ''.join('<script>' + czytaj(n) + '</script>' for n in SKRYPTY)
+    skrypty = ''.join('<script>' + czytaj(kat, n) + '</script>' for kat, n in SKRYPTY)
     i = s.rindex('</body>') if '</body>' in s else len(s)
     etap.mkdir(parents=True, exist_ok=True)
     (etap / 'strona.html').write_text(s[:i] + skrypty + s[i:], encoding='utf-8')

@@ -15,12 +15,6 @@ html, body { overflow-x: clip; }
 .wo-komentuje section { cursor: crosshair; }
 .wo-komentarz { outline: 3px solid #2f80ed !important; outline-offset: 3px; border-radius: 6px; }
 @media (max-width: 600px) { #wyslij-wszystko { gap: 8px; padding: 8px 12px; flex-wrap: wrap; } #wyslij-wszystko [role=status] { flex: 1 1 100%; font-size: 13px; } body { padding-bottom: 110px; } }
-/* Aplikacja „Widoki Andrzejowe”: pasek instalacji i przycisk nowszej wersji. */
-.wo-pasek { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--ww-ramka); font: 15px/1.4 var(--ww-font); }
-.wo-pasek span { flex: 1; }
-.wo-pasek button, .wo-nowa { font: 600 15px var(--ww-font); padding: 10px 16px; border: 0; border-radius: 8px; background: var(--ww-akcent); color: var(--ww-na-akcencie); }
-.wo-pasek button:last-child { background: none; color: inherit; padding: 10px; }
-.wo-nowa { position: fixed; top: calc(100px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1001; box-shadow: 0 2px 10px rgb(0 0 0 / .3); }
 @media (max-width: 600px) { nav.sesja-zakladki { overflow-x: auto; } nav.sesja-zakladki b { display: none; } }
 /* Wysłane punkty (ukrywanie.js) znikają z listy; „Pokaż” odsłania je przygaszone, z wysłaną odpowiedzią. */
 .wo-wyslany { display: none !important; }
@@ -30,14 +24,6 @@ html, body { overflow-x: clip; }
 .wo-ukryte { display: flex; align-items: center; gap: 12px; margin: 8px 0 16px; font: 15px/1.4 var(--ww-font); color: var(--ww-cichy); }
 .wo-ukryte[hidden] { display: none; }
 .wo-ukryte button { font: 600 15px var(--ww-font); padding: 8px 14px; border: 1px solid var(--ww-akcent); border-radius: 8px; background: none; color: var(--ww-akcent); }
-/* Pasek projektów (projekty.js): powrót do listy i wybór projektu; pasek strony sesji zjeżdża pod niego. */
-.wo-gora { position: sticky; top: 0; z-index: 1002; display: flex; height: 44px; background: #141413; }
-.wo-gora button { flex: 1; border: 0; border-bottom: 3px solid transparent; background: none; color: #cfc9bd; font: 600 16px var(--ww-font); }
-.wo-gora button[aria-pressed=true] { color: #fff; border-color: var(--ww-akcent); }
-.wo-licznik { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--ww-akcent); color: var(--ww-na-akcencie); font-size: 13px; }
-.wo-licznik[hidden] { display: none; }
+/* Pasek aplikacji (aplikacja/pasek.css) ma 44px: pasek zakładek strony sesji zjeżdża pod niego. */
 nav.sesja-zakladki { top: 44px !important; }
 .sesja-wybor { top: 92px !important; }
-.wo-gora a { display: flex; align-items: center; padding: 0 14px; color: #cfc9bd; font: 600 16px var(--ww-font); text-decoration: none; }
-.wo-gora select { flex: 1; min-width: 0; margin: 6px 8px 6px 0; border: 0; border-radius: 8px; background: #2a2926; color: #fff; font: 600 16px var(--ww-font); }
-.wo-gora select.uwaga { color: #ff8a80; }

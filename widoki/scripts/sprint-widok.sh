@@ -41,10 +41,8 @@ for f in docs/html/sessions/zakladka-*.html; do [ -f "$f" ] && { n="$(basename "
 REV0="$("$NODE" "$S/scripts/lavish-odswiezenie.mjs" rewizja docs/html/sessions/sesja.html 2>/dev/null)"
 "$NODE" "$S/scripts/sesja.mjs" docs/html/sessions/sesja.html --title "Sesja $PROJ" "${TABS[@]}" >/dev/null || skip "sesja.mjs"
 echo "widok HTML: file://$(pwd)/docs/html/sessions/sesja.html"
-# Kopia online (Andrzej 2026-12-10: podgląd z telefonu przez Remote Control): projekt z wykonywalnym bin/widoki-online.sh
-# dostaje każdą nową wersję strony sesji na swój serwer; skrypt projektu drukuje adres. Błąd wysyłki nie blokuje widoku.
-if [ -x bin/widoki-online.sh ]; then timeout 120 bin/widoki-online.sh docs/html/sessions/sesja.html 2>/dev/null || echo "widok online: wysyłka nieudana"; fi
-# Wspólne Widoki (silverspice.pl/widoki/, 2026-12-18): projekt podpięty przez online-podepnij.sh ma plik .widoki-online.
+# Aplikacja Widoki online (silverspice.pl/widoki/, jedyny adres od 2026-12-18, Andrzej, Głosówka 0172): projekt podpięty przez
+# online-podepnij.sh ma plik .widoki-online. Dawne bin/widoki-online.sh projektów (/pythio/widoki/) nie istnieją. Błąd nie blokuje widoku.
 if [ -f .widoki-online ]; then timeout 180 "$S/online/wyslij.sh" . 2>/dev/null || echo "widok online (wspólne): wysyłka nieudana"; fi
 # Komentarze i adnotacje daje tylko edytor Lavish (adres http://127.0.0.1…), nie goły plik file://.
 # Jedna strona sesji z zakładkami (Do sprawdzenia, Backlog, Plan, Sesja) jest jedynym adresem z komentarzami.

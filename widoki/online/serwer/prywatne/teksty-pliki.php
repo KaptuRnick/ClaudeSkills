@@ -3,7 +3,6 @@
 // %s w szablonach: nazwa pliku, rozmiar, procent.
 return [
     'tytul' => 'Pliki dla koordynatora',
-    'wroc' => '← Projekty',
     'opis' => 'Plik trafia do koordynatora w oryginale, bez zmniejszania. Do 200 MB na plik. Zerwana wysyłka wznawia się sama.',
     'projekt' => 'Dla projektu',
     'bez_projektu' => '— ogólne —',

@@ -3,7 +3,7 @@
 (() => {
   const KLUCZ = 'widoki-online-bez-instalacji';
   const TEKSTY = {
-    opis: 'Widoki projektów jako aplikacja', zainstaluj: 'Zainstaluj', zamknij: 'Ukryj pasek instalacji',
+    opis: 'Widoki jako aplikacja', zainstaluj: 'Zainstaluj', zamknij: 'Ukryj pasek instalacji',
     ios: 'W Safari stuknij „Udostępnij”, potem „Do ekranu początkowego”.',
     inne: 'Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.',
   };

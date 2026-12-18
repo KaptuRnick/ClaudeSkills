@@ -11,7 +11,7 @@ STRONA = 'docs/html/sessions/sesja.html'
 REJESTR = pathlib.Path(os.environ.get('WIDOKI_REJESTR') or pathlib.Path.home() / '.local/state/widoki-online/projekty')
 
 # Katalogi wspólnych Widoków, które nie są projektami (public_html/widoki/<nazwa>/).
-ZAJETE = {'pliki', 'ikony'}
+ZAJETE = {'pliki', 'ikony', 'mail', 'aplikacja'}
 
 
 def skrot(nazwa: str) -> str:

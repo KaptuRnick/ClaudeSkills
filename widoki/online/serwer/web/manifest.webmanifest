@@ -1,8 +1,8 @@
 {
   "id": "/widoki/",
-  "name": "Widoki projektów",
+  "name": "Widoki",
   "short_name": "Widoki",
-  "description": "Co czeka na Ciebie w każdym projekcie",
+  "description": "Projekty, pytania do Ciebie, ważne maile i pliki dla koordynatora",
   "lang": "pl",
   "start_url": "/widoki/",
   "scope": "/widoki/",
@@ -10,8 +10,23 @@
   "background_color": "#FAF9F5",
   "theme_color": "#141413",
   "icons": [
-    { "src": "ikony/ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "ikony/ikona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikony/ikona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikony/ikona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -1,4 +1,4 @@
-// Service worker wspólnych Widoków (zasięg /widoki/). Strony projektów mają po kilka MB, więc zamiast pobierać je za każdym
+// Service worker aplikacji Widoki (zasięg /widoki/). Strony projektów mają po kilka MB, więc zamiast pobierać je za każdym
 // razem pyta serwer o zmianę (ETag): 304 = kopia z urządzenia, 200 = świeża strona, brak sieci = ostatnia kopia.
 // Dotyczy tylko stron (adres kończy się „/”); wysyłka (odbior.php), lista projektów i zasoby idą zawsze wprost do sieci.
 const ZASIEG = new URL(self.registration.scope).pathname;
@@ -55,4 +55,20 @@ self.addEventListener('message', (e) => {
     await zapis;
     if (nowa) for (const okno of await self.clients.matchAll({ type: 'window' })) okno.postMessage({ nowaWersja: sciezka });
   }).catch(() => { /* bez sieci: następne sprawdzenie */ }));
+});
+
+// Powiadomienia czujki poczty (~/Projekty/czujka-poczty) dla zakładki Mail; stuknięcie otwiera /widoki/mail/.
+self.addEventListener('push', (e) => {
+  const { tytul, tresc, tag } = e.data.json();
+  e.waitUntil(self.registration.showNotification(tytul, { body: tresc, tag, icon: `${ZASIEG}ikony/ikona-192.png`, lang: 'pl' }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const adres = `${ZASIEG}mail/`;
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(async ([okno]) => {
+    if (!okno) return self.clients.openWindow(adres);
+    await okno.focus();
+    return okno.navigate(adres);
+  }));
 });

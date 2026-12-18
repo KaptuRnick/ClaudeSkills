@@ -1,0 +1,16 @@
+# public_html/pythio/widoki/ — dawny adres aplikacji Widoki. Od 2026-12-18 tylko przenosi na /widoki/ (skill widoki,
+# online/serwer/stary-adres/). index.php = strona przenosząca (dla starego service workera), sw.js = sprzątający; reszta → 301.
+AddHandler application/x-httpd-php84 .php
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule ^(index\.php|sw\.js)?$ - [L]
+RewriteRule ^ /widoki/ [R=301,L]
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<FilesMatch "^sw\.js$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
