@@ -53,10 +53,13 @@
     const jest = document.body.classList.toggle('wo-komentuje');
     przycisk.setAttribute('aria-pressed', String(jest));
   });
-  document.querySelector('#wyslij-wszystko button').before(przycisk);
+  // Pasek „Wyślij wszystko” albo własny formularz strony z data-cala-strona (np. studio animacji, #studio-wyslij); ten drugi
+  // dostaje przyciski skryptem strony, czasem po nas, więc czekamy na nie.
+  const wstaw = () => { const b = document.querySelector('#wyslij-wszystko button, form[data-cala-strona] button'); b?.before(przycisk); return !!b; };
+  if (!wstaw()) { const o = new MutationObserver(() => { if (wstaw()) o.disconnect(); }); o.observe(document.body, { childList: true, subtree: true }); }
 
   document.addEventListener('click', (e) => {
-    if (!document.body.classList.contains('wo-komentuje') || e.target.closest('#wyslij-wszystko, .wo-okno, .sesja-zakladki, .wo-pasek, .wo-nowa, .wo-gora, .wo-ukryte, .wm-panel')) return;
+    if (!document.body.classList.contains('wo-komentuje') || e.target.closest('#wyslij-wszystko, form[data-cala-strona], .wo-okno, .sesja-zakladki, .wo-pasek, .wo-nowa, .wo-gora, .wo-ukryte, .wm-panel')) return;
     e.preventDefault(); e.stopPropagation();
     const s = selektor(e.target), wycinek = czysty(e.target.innerText || e.target.alt).slice(0, 300);
     const inne = () => stan.komentarze.filter((c) => c.selektor !== s);

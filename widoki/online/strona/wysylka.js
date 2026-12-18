@@ -20,7 +20,7 @@
   };
 
   let kolejka = [];
-  const status = (t) => setTimeout(() => { const s = document.querySelector('#wyslij-wszystko [role=status]'); if (s) s.textContent = t; });
+  const status = (t) => setTimeout(() => { const s = document.querySelector('#wyslij-wszystko [role=status], form[data-cala-strona] [role=status]'); if (s) s.textContent = t; });
   window.widokiOnline = { selektor, wlasne: () => [], poWysylce: () => {} };   // komentarze.js podmienia obie funkcje
   window.lavish = {
     queuePrompt(tekst, o = {}) { kolejka.push({ tekst, tag: o.tag ?? '', opis: o.text ?? '', selektor: o.element ? selektor(o.element) : '' }); },
