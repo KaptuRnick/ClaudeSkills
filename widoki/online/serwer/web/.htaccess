@@ -1,0 +1,16 @@
+# public_html/widoki/ — wspólne Widoki projektów (skill widoki, online/). Strona startowa (index.php) z listą projektów,
+# każdy projekt w podkatalogu <skrót>/ (index.php + odbior.php, strona i kolejka poza public_html w /var/www/silverspice.pl/widoki/).
+# Bez hasła (D24), bez indeksowania; ramki tylko z tej samej domeny (studio animacji rysuje karty w iframe z zasoby/).
+AddHandler application/x-httpd-php84 .php
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+AddType application/manifest+json .webmanifest
+<FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>

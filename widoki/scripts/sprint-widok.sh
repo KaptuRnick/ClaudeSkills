@@ -44,6 +44,8 @@ echo "widok HTML: file://$(pwd)/docs/html/sessions/sesja.html"
 # Kopia online (Andrzej 2026-12-10: podgląd z telefonu przez Remote Control): projekt z wykonywalnym bin/widoki-online.sh
 # dostaje każdą nową wersję strony sesji na swój serwer; skrypt projektu drukuje adres. Błąd wysyłki nie blokuje widoku.
 if [ -x bin/widoki-online.sh ]; then timeout 120 bin/widoki-online.sh docs/html/sessions/sesja.html 2>/dev/null || echo "widok online: wysyłka nieudana"; fi
+# Wspólne Widoki (silverspice.pl/widoki/, 2026-12-18): projekt podpięty przez online-podepnij.sh ma plik .widoki-online.
+if [ -f .widoki-online ]; then timeout 180 "$S/online/wyslij.sh" . 2>/dev/null || echo "widok online (wspólne): wysyłka nieudana"; fi
 # Komentarze i adnotacje daje tylko edytor Lavish (adres http://127.0.0.1…), nie goły plik file://.
 # Jedna strona sesji z zakładkami (Do sprawdzenia, Backlog, Plan, Sesja) jest jedynym adresem z komentarzami.
 # --reopen: sesja zamknięta w przeglądarce wraca przy każdym odświeżeniu (Andrzej 2026-11-23: widok ma być zawsze aktualny).

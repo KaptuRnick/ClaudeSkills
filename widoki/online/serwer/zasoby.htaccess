@@ -1,0 +1,4 @@
+# Zasoby projektu (silnik, media): zawsze pytaj serwer o zmianę, bo projekt przebudowuje je przy każdej wysyłce.
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+</IfModule>

@@ -1,0 +1,43 @@
+/* Kopia online: szeroki element w środku nie rozpycha strony na telefonie; pola uwag, okna i tryb „Komentuj”.
+   Pola mają 16px: przy mniejszym piśmie telefon powiększa stronę po stuknięciu. */
+html, body { overflow-x: clip; }
+.wo-uwaga { padding: 0 !important; border: 0 !important; flex: 1 1 220px; }
+.wo-uwaga textarea, .wo-okno textarea, .wo-okno input { width: 100%; box-sizing: border-box; font: 16px/1.4 var(--ww-font); padding: 8px 10px;
+  border: 1px solid var(--ww-cichy); border-radius: 8px; background: var(--ww-na-akcencie); color: inherit; }
+.wo-okno { width: min(92vw, 480px); box-sizing: border-box; border: 1px solid var(--ww-ramka); border-radius: 12px; padding: 16px; font: 16px/1.4 var(--ww-font); }
+.wo-okno label { display: block; font-weight: 600; margin-bottom: 8px; }
+.wo-okno blockquote { margin: 0 0 8px; color: var(--ww-cichy); }
+.wo-okno blockquote:empty, .wo-okno p:empty { display: none; }
+.wo-okno div { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.wo-okno button, #wyslij-wszystko .wo-tryb { font: 600 15px var(--ww-font); padding: 10px 16px; border: 1px solid var(--ww-akcent); border-radius: 8px;
+  background: var(--ww-na-akcencie); color: var(--ww-akcent); }
+.wo-okno [data-ok], #wyslij-wszystko .wo-tryb[aria-pressed=true] { background: var(--ww-akcent); color: var(--ww-na-akcencie); }
+.wo-komentuje section { cursor: crosshair; }
+.wo-komentarz { outline: 3px solid #2f80ed !important; outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 600px) { #wyslij-wszystko { gap: 8px; padding: 8px 12px; flex-wrap: wrap; } #wyslij-wszystko [role=status] { flex: 1 1 100%; font-size: 13px; } body { padding-bottom: 110px; } }
+/* Aplikacja „Widoki Andrzejowe”: pasek instalacji i przycisk nowszej wersji. */
+.wo-pasek { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--ww-ramka); font: 15px/1.4 var(--ww-font); }
+.wo-pasek span { flex: 1; }
+.wo-pasek button, .wo-nowa { font: 600 15px var(--ww-font); padding: 10px 16px; border: 0; border-radius: 8px; background: var(--ww-akcent); color: var(--ww-na-akcencie); }
+.wo-pasek button:last-child { background: none; color: inherit; padding: 10px; }
+.wo-nowa { position: fixed; top: calc(100px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1001; box-shadow: 0 2px 10px rgb(0 0 0 / .3); }
+@media (max-width: 600px) { nav.sesja-zakladki { overflow-x: auto; } nav.sesja-zakladki b { display: none; } }
+/* Wysłane punkty (ukrywanie.js) znikają z listy; „Pokaż” odsłania je przygaszone, z wysłaną odpowiedzią. */
+.wo-wyslany { display: none !important; }
+.wo-pokaz-wyslane .wo-wyslany { display: revert !important; }
+.wo-pokaz-wyslane article.wo-wyslany, .wo-pokaz-wyslane fieldset.wo-wyslany { opacity: .6; }
+.wo-odpowiedz { margin: 8px 0 0; font: 14px/1.4 var(--ww-font); color: var(--ww-cichy); }
+.wo-ukryte { display: flex; align-items: center; gap: 12px; margin: 8px 0 16px; font: 15px/1.4 var(--ww-font); color: var(--ww-cichy); }
+.wo-ukryte[hidden] { display: none; }
+.wo-ukryte button { font: 600 15px var(--ww-font); padding: 8px 14px; border: 1px solid var(--ww-akcent); border-radius: 8px; background: none; color: var(--ww-akcent); }
+/* Pasek projektów (projekty.js): powrót do listy i wybór projektu; pasek strony sesji zjeżdża pod niego. */
+.wo-gora { position: sticky; top: 0; z-index: 1002; display: flex; height: 44px; background: #141413; }
+.wo-gora button { flex: 1; border: 0; border-bottom: 3px solid transparent; background: none; color: #cfc9bd; font: 600 16px var(--ww-font); }
+.wo-gora button[aria-pressed=true] { color: #fff; border-color: var(--ww-akcent); }
+.wo-licznik { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--ww-akcent); color: var(--ww-na-akcencie); font-size: 13px; }
+.wo-licznik[hidden] { display: none; }
+nav.sesja-zakladki { top: 44px !important; }
+.sesja-wybor { top: 92px !important; }
+.wo-gora a { display: flex; align-items: center; padding: 0 14px; color: #cfc9bd; font: 600 16px var(--ww-font); text-decoration: none; }
+.wo-gora select { flex: 1; min-width: 0; margin: 6px 8px 6px 0; border: 0; border-radius: 8px; background: #2a2926; color: #fff; font: 600 16px var(--ww-font); }
+.wo-gora select.uwaga { color: #ff8a80; }
