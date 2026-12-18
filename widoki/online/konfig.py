@@ -10,11 +10,15 @@ PLIK = '.widoki-online'
 STRONA = 'docs/html/sessions/sesja.html'
 REJESTR = pathlib.Path(os.environ.get('WIDOKI_REJESTR') or pathlib.Path.home() / '.local/state/widoki-online/projekty')
 
+# Katalogi wspólnych Widoków, które nie są projektami (public_html/widoki/<nazwa>/).
+ZAJETE = {'pliki', 'ikony'}
+
 
 def skrot(nazwa: str) -> str:
     """„Julek i Julka” → julek-i-julka (bez polskich znaków, bo to adres i nazwa katalogu na serwerze)."""
     s = unicodedata.normalize('NFKD', nazwa.replace('ł', 'l').replace('Ł', 'L')).encode('ascii', 'ignore').decode()
-    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+    s = re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+    return s + '-projekt' if s in ZAJETE else s
 
 
 def czytaj(korzen: pathlib.Path) -> dict:

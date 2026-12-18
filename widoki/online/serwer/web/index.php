@@ -17,6 +17,7 @@ header('Cache-Control: no-cache');
 <link rel="stylesheet" href="start.css"></head>
 <body><header><h1><?= $e($teksty['tytul']) ?></h1><p><?= $e($teksty['opis']) ?></p></header>
 <main>
+<a class="pliki" href="pliki/"><?= $e($teksty['pliki']) ?></a>
 <?php if ($projekty === []): ?><p class="pusto"><?= $e($teksty['pusto']) ?></p><?php endif ?>
 <?php foreach ($projekty as $p): ?>
 <a class="projekt<?= $p['liczba'] > 0 ? ' uwaga' : '' ?>" href="<?= $e(rawurlencode($p['skrot'])) ?>/">

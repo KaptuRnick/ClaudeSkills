@@ -1,0 +1,23 @@
+/* Strona „Pliki dla koordynatora”: te same barwy co lista projektów (start.css), duże cele dotyku na telefon. */
+:root { --tlo: #FAF9F5; --tekst: #1f1e1b; --cichy: #6b6760; --ramka: #e4e0d6; --pasek: #141413; --na-pasku: #cfc9bd;
+  --akcent: #D97757; --na-akcencie: #fff; --dobrze: #2e7d32; --uwaga: #c62828; --promien: 12px; --odstep: 12px; }
+body { margin: 0; background: var(--tlo); color: var(--tekst); font: 16px/1.5 system-ui, sans-serif; }
+header { position: sticky; top: 0; display: flex; align-items: center; gap: var(--odstep); height: 44px; padding: 0 14px; background: var(--pasek); }
+header a { color: var(--na-pasku); font-weight: 600; text-decoration: none; white-space: nowrap; }
+header h1 { margin: 0; color: #fff; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: var(--odstep); display: grid; gap: var(--odstep); }
+.opis { margin: 0; color: var(--cichy); font-size: 14px; }
+label { display: grid; gap: 4px; font-weight: 600; }
+select, textarea { font: 16px system-ui, sans-serif; padding: 10px; border: 1px solid var(--ramka); border-radius: var(--promien); background: #fff; color: inherit; }
+.wybor { display: grid; grid-template-columns: 1fr 1fr; gap: var(--odstep); }
+.przycisk { display: flex; justify-content: center; align-items: center; min-height: 52px; border-radius: var(--promien); background: var(--akcent); color: var(--na-akcencie); cursor: pointer; }
+.przycisk.drugi { background: var(--pasek); }
+#lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+#lista li { padding: 10px 12px; border: 1px solid var(--ramka); border-radius: var(--promien); background: #fff; overflow-wrap: anywhere; }
+#lista b { display: block; }
+#lista progress { width: 100%; height: 10px; accent-color: var(--akcent); }
+#lista span { color: var(--cichy); font-size: 14px; }
+#lista li.gotowe { border-color: var(--dobrze); }
+#lista li.gotowe span { color: var(--dobrze); }
+#lista li.blad { border-color: var(--uwaga); }
+#lista li.blad span { color: var(--uwaga); }
