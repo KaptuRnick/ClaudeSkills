@@ -14,7 +14,7 @@ import konfig
 TU = pathlib.Path(__file__).resolve().parent
 # Skrypty strony projektu: (katalog, plik). Wspólne z zakładkami Mail i Pliki leżą w serwer/web/aplikacja/ (tam też podawane jako pliki).
 APLIKACJA = TU / 'serwer' / 'web' / 'aplikacja'
-SKRYPTY = ((TU / 'strona', 'wysylka.js'), (TU / 'strona', 'komentarze.js'), (TU / 'strona', 'ukrywanie.js'), (APLIKACJA, 'aktualizacja.js'),
+SKRYPTY = ((TU / 'strona', 'wysylka.js'), (TU / 'strona', 'komentarze.js'), (TU / 'strona', 'zaznaczenia.js'), (TU / 'strona', 'ukrywanie.js'), (APLIKACJA, 'aktualizacja.js'),
            (APLIKACJA, 'instalacja.js'), (APLIKACJA, 'mail-klucz.js'), (APLIKACJA, 'mail-dane.js'), (APLIKACJA, 'pasek.js'))
 BAZA = '/widoki/'
 
