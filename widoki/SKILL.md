@@ -27,6 +27,7 @@ Każda strona ma na dole **jeden** przycisk „Wyślij wszystko”. Wysyła zmie
 | `data-etykieta`, `data-grupa` (na polu / na bloku) | nazwy w wiadomości, gdy `label` albo nagłówek są niejasne |
 | `data-nie-wysylaj` (pole albo blok) | pole pomocnicze, nie odpowiedź |
 | `data-wyslij` (pole) | zbierz mimo tego, że widok ma własny formularz |
+| `data-pamietaj` (pole albo `form`) | niewysłany tekst wraca po przeładowaniu także w widoku z własnym formularzem |
 | `data-cala-strona` (`form`) | formularz sam zbiera całą stronę (Studio animacji) |
 
 - **Na wierzchu tylko to, co czeka** (Andrzej 2026-12-14): pozycja z OK od razu idzie do zwiniętej sekcji „Rozstrzygnięte” (`details`), jej odnośnik znika z nawigacji, a u góry stoi lista „Czeka na Ciebie”. Odznaczenie OK przywraca ją na miejsce. Gdy agent zmieni treść zaakceptowanej pozycji, zdejmuje OK i pozycja wraca na wierzch.

@@ -49,7 +49,7 @@
     for (const p of wszystkie()) { const z = d[adres(p)];
       if (!z) continue;
       delete d[adres(p)];
-      if (maFormularz(widokPola(p)) && !p.closest('form[data-pamietaj]')) continue;   // formularz ma własną pamięć i kontrakt
+      if (maFormularz(widokPola(p)) && !p.closest('[data-pamietaj]')) continue;   // formularz ma własną pamięć i kontrakt; data-pamietaj (formularz albo samo pole): pamięta pasek
       if (z.jest === stan(p)) continue;                       // agent już to wpisał
       if (z.bylo !== start.get(p) || z.pytanie !== pytanie(p)) { zgubione.push([adres(p), z]); continue; }
       if (przelacznik(p)) p.checked = z.jest === 'true'; else if ('value' in p) p.value = z.jest; else p.innerText = z.jest;
