@@ -60,7 +60,7 @@
       if (!co) continue;
       delete d[klucz]; d[klucz] = { co, kiedy };   // najświeższe na końcu: stare wypadają pierwsze
       for (const p of zaznaczone(el)) p.checked = false;   // inaczej poszłoby drugi raz z następną wysyłką
-      if (el.matches('fieldset')) el.querySelectorAll('textarea').forEach((t) => { t.value = t.defaultValue; });
+      el.querySelectorAll('textarea').forEach((t) => { t.value = t.defaultValue; });   // także pole opisu w karcie decyzji (2026-12-21: ta sama uwaga szła dwa razy)
     }
     zapisz(d); poWysylce(); rysuj();
   };
