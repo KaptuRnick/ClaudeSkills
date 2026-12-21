@@ -19,12 +19,15 @@ PUB="$DOM/public_html/widoki"; PRYW="$DOM/widoki"
 ssh -n -o BatchMode=yes silverspice "mkdir -p $PRYW/projekty/$SKROT $PUB/$SKROT && chmod 700 $PRYW"
 # Bez --delete w katalogach wspólnych: obok leżą kolejki, limit wysyłek i katalogi innych projektów.
 rsync -rlz --chmod=D700,F600 "$TU/serwer/prywatne/" "silverspice:$PRYW/"
+# Zasoby przed stroną (bez kasowania): strona nigdy nie wskazuje plików, których jeszcze nie ma na serwerze (2026-12-21).
+if [ -n "$ZASOBY" ]; then
+  [ -d "$ZASOBY" ] || { echo "brak katalogu zasobów: $ZASOBY" >&2; exit 2; }
+  rsync -rlz --exclude=/.htaccess --chmod=D755,F644 "$ZASOBY/" "silverspice:$PUB/$SKROT/zasoby/"
+  rsync -z --chmod=F644 "$TU/serwer/zasoby.htaccess" "silverspice:$PUB/$SKROT/zasoby/.htaccess"
+fi
 rsync -rlz --chmod=D700,F600 "$ETAP/strona.html" "$ETAP/meta.json" "silverspice:$PRYW/projekty/$SKROT/"
 rsync -rlz --chmod=D755,F644 "$TU/serwer/web/" "silverspice:$PUB/"
 rsync -rlz --chmod=D755,F644 "$TU/serwer/projekt/" "silverspice:$PUB/$SKROT/"
-if [ -n "$ZASOBY" ]; then
-  [ -d "$ZASOBY" ] || { echo "brak katalogu zasobów: $ZASOBY" >&2; exit 2; }
-  rsync -rlz --delete --exclude=/.htaccess --chmod=D755,F644 "$ZASOBY/" "silverspice:$PUB/$SKROT/zasoby/"
-  rsync -z --chmod=F644 "$TU/serwer/zasoby.htaccess" "silverspice:$PUB/$SKROT/zasoby/.htaccess"
-fi
+# Zbędne zasoby kasujemy dopiero teraz: nowa strona już ich nie używa.
+if [ -n "$ZASOBY" ]; then rsync -rlz --delete --exclude=/.htaccess --chmod=D755,F644 "$ZASOBY/" "silverspice:$PUB/$SKROT/zasoby/"; fi
 echo "widok online: https://silverspice.pl/widoki/$SKROT/ ($(sed -n 's/^LICZBA=//p' <<<"$WYNIK") czeka)"
