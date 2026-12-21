@@ -137,6 +137,11 @@ odpowiedzi jest błędem skilla. Jeśli cel podał już w poleceniu, tabela i ta
 10. **Praca dla koordynatora: melduj sam (Andrzej 2026-12-18, Głosówka 0140).** Gdy zadanie przyszło od sesji koordynatora
    (SendMessage), melduj mu bez pytania i bez czekania na ponaglenie: start (przyjęcie zadania), postęp co etap (co gotowe,
    co trwa, ile jeszcze) i koniec (co zrobione, co sprawdzone, co czeka na decyzję). Krótko, po polsku, zwykłymi zdaniami.
+11. **Pytania do Andrzeja tylko w Widokach online (Andrzej 2026-12-21, zasada 0202).** Dotyczy każdego projektu i każdej sesji
+   prowadzonej przez koordynatora. Pytanie: zakładka „Decyzje” strony projektu na `https://silverspice.pl/widoki/`, z opcjami
+   do zaznaczenia i Twoją rekomendacją. Rzecz do obejrzenia: „Do sprawdzenia”. Kolejność: wystaw → sprawdź, że stoi pod adresem
+   online → zamelduj koordynatorowi, co czeka (ile rzeczy i czego dotyczą). Nie zadawaj pytań z opcjami tylko w czacie, konsoli
+   ani w meldunku. Projekt bez `.widoki-online` podepnij najpierw. Szczegóły: skill `widoki`, „Pytania do Andrzeja: tylko w Widokach online”.
 Kontrakt z `brak` w sekcji testu: pkt 2–4 nie obowiązują, lista „co przetestować” przychodzi po wydaniu w końcu sesji.
 
 ## Gdy coś nie pasuje do kontraktu
