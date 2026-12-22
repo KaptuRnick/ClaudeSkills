@@ -65,8 +65,10 @@
     const inne = () => stan.komentarze.filter((c) => c.selektor !== s);
     okno.querySelector('blockquote').textContent = wycinek.slice(0, 120);
     tresc.value = stan.komentarze.find((c) => c.selektor === s)?.tekst ?? '';
-    const gdzie = karta(e.target);   // przy kliknięciu: nowa wersja strony mogłaby już nie mieć tej karty
-    const koniec = (tekst) => { stan.komentarze = tekst ? [...inne(), { selektor: s, karta: gdzie, wycinek, tekst }] : inne(); zapisz(); obwiedz(); okno.close(); };
+    const gdzie = karta(e.target), wiersz = e.target.closest('[data-komentarz-wiersz]');   // element zbierający komentarze w wiersze (plakietka czasu Wideo animacji): komentarz idzie do strony, element zostaje czysty
+    if (wiersz) tresc.value = '';   // przy kliknięciu: nowa wersja strony mogłaby już nie mieć tej karty
+    const koniec = (tekst) => { if (wiersz) { if (tekst) wiersz.dispatchEvent(new CustomEvent('widoki-komentarz-wiersz', { detail: { tekst, wycinek }, bubbles: true })); okno.close(); return; }
+      stan.komentarze = tekst ? [...inne(), { selektor: s, karta: gdzie, wycinek, tekst }] : inne(); zapisz(); obwiedz(); okno.close(); };
     okno.querySelector('[data-ok]').onclick = () => koniec(tresc.value.trim());
     okno.querySelector('[data-usun]').onclick = () => koniec('');
     okno.showModal(); tresc.focus();
