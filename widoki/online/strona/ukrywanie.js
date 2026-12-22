@@ -1,5 +1,7 @@
-// Po udanej wysyłce znika to, na co Andrzej odpowiedział (OK, wybór, uwaga albo komentarz), zostaje to, co czeka na niego
-// (2026-12-16). Pamięta urządzenie: klucz zawiera treść punktu, więc punkt zmieniony po odpowiedzi pojawia się znowu.
+// Po udanej wysyłce znika to, na co Andrzej odpowiedział wyborem (OK, wariant, akceptacja), zostaje to, co czeka na niego
+// (2026-12-16). Sama uwaga albo komentarz nie chowa punktu (DS9, Andrzej 2026-12-22: „Powinna zostawać widoczna do momentu, kiedy nie
+// dostaniesz jednoznacznego potwierdzenia, że zapadł ostateczny wybór lub zaakceptowałem propozycję”): zostaje z dopiskiem „Wysłane…”.
+// Pamięta urządzenie: klucz zawiera treść punktu, więc punkt zmieniony po odpowiedzi pojawia się znowu.
 (() => {
   const KLUCZ = `widoki-online-wyslane@${window.widokiProjekt}`, ILE_PAMIETAC = 400;
   const TEKSTY = { ukryte: (n) => `Wysłane i ukryte: ${n}.`, koniec: 'Nic tu na Ciebie nie czeka.', pokaz: 'Pokaż', schowaj: 'Ukryj', wyslane: 'Wysłane', uwaga: 'uwaga' };
@@ -20,6 +22,7 @@
     ...(el.matches('.wo-komentarz') || el.querySelector('.wo-komentarz') ? [TEKSTY.uwaga] : []),
   ].filter(Boolean).join('; ').slice(0, 300);
 
+  const wybrano = (co) => !co.startsWith(TEKSTY.uwaga);   // odpowiedź zaczyna się od wyborów; sama uwaga = bez wyboru (działa też dla starszych wpisów)
   const pasek = (widok) => {
     const p = document.createElement('div'), opis = document.createElement('span'), b = document.createElement('button');
     p.className = 'wo-ukryte'; b.type = 'button'; p.append(opis, b); opis.setAttribute('role', 'status');
@@ -32,7 +35,7 @@
     const wyslane = wez();
     for (const { el, klucz } of punkty) {
       const jest = klucz in wyslane;
-      el.classList.toggle('wo-wyslany', jest);
+      el.classList.toggle('wo-wyslany', jest && wybrano(wyslane[klucz].co));
       el.querySelector(':scope > .wo-odpowiedz')?.remove();
       if (!jest) continue;
       const d = document.createElement('p');

@@ -23,12 +23,18 @@ function strona(kod) {
   c.window = c; c.widokiProjekt = 'proba';
   vm.runInContext(skrypt('wysylka.js'), c); vm.runInContext(skrypt('ukrywanie.js'), c);
   const wyslij = () => { if (pole.value) c.lavish.queuePrompt('Decyzja D1 — opis: ' + pole.value); return c.lavish.sendQueuedPrompts(); };
-  return { pole, wybor, wyslane, wyslij };
+  return { pole, wybor, wyslane, wyslij, karta };
 }
 test('udana wysyłka czyści pole opisu i wybór, więc następna nie powtarza uwagi', async () => {
   const s = strona(204); s.pole.value = 'Gdzie są obrazki?'; s.wybor.checked = true;
   await s.wyslij(); assert.equal(s.pole.value, ''); assert.equal(s.wybor.checked, false); assert.equal(s.wyslane.length, 1);
   await s.wyslij(); assert.equal(s.wyslane.length, 1);
+});
+test('DS9: sama uwaga zostawia kartę na wierzchu, wybór wariantu ją chowa', async () => {
+  const s = strona(204); s.pole.value = 'Opisz szerzej';
+  await s.wyslij(); assert.equal(s.karta.classList.contains('wo-wyslany'), false);
+  const t = strona(204); t.pole.value = 'Dobrze'; t.wybor.checked = true;
+  await t.wyslij(); assert.equal(t.karta.classList.contains('wo-wyslany'), true);
 });
 for (const [nazwa, kod] of [['błąd serwera', 500], ['limit wysyłek', 429], ['brak sieci', 0]]) test('nieudana wysyłka (' + nazwa + ') zostawia treść i wybór', async () => {
   const s = strona(kod); s.pole.value = 'Uwaga'; s.wybor.checked = true;
