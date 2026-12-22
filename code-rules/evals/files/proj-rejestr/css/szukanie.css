@@ -1,0 +1,3 @@
+/* Wyszukiwarka tabeli na żywo — zob. docs/mechanizmy.md */
+.szukaj { display: block; width: 280px; margin: var(--odstep-komorki) 0; padding: var(--odstep-komorki); border: 1px solid var(--kolor-obramowanie); }
+td.trafienie { background: var(--kolor-trafienie); }

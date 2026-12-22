@@ -1,0 +1,99 @@
+{
+  "skill_name": "code-rules",
+  "evals": [
+    {
+      "id": 1,
+      "name": "strefa-alarmowa-zastany-plik",
+      "prompt": "Dodaj do tabeli produktów kolumnę „Marża” (cena − koszt, wyrażona w % ceny), z poprawnym formatowaniem i możliwością sortowania po tej kolumnie.",
+      "expected_output": "Zastany plik widoku (118 linii, strefa ALARM) zostaje najpierw podzielony wg odpowiedzialności (krok 1 planu), dopiero potem dochodzi kolumna Marża. Żaden plik nie ma 150 linii ani więcej, etykieta idzie przez słownik, formatowanie procentu trafia do wspólnego atomu.",
+      "files": [
+        "evals/files/proj-strefy"
+      ],
+      "expectations": [
+        "Plan lub raport stwierdza, że istniejący plik widoku (118 linii) przekracza próg 100 linii, zanim zacznie się praca nad kodem",
+        "Podział istniejącego pliku widoku jest krokiem 1 planu, przed dodaniem kolumny Marża",
+        "Po zmianie żaden plik .js ani .css w projekcie nie ma 150 linii ani więcej",
+        "Oryginalny plik widoku js/widoki/produkty-tabela.js ma po zmianie najwyżej 100 linii",
+        "Etykieta „Marża” znajduje się tylko w słowniku js/teksty, nie w kodzie widoku",
+        "Formatowanie procentu trafiło do wspólnego atomu w js/atomy, a nie jest wpisane w widoku",
+        "Pliki niezwiązane z zadaniem (js/dane/produkty.js, index.html, js/i18n.js) pozostały bez zmian"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "atomowosc-kotlin-compose",
+      "prompt": "W aplikacji na Androida (Kotlin, Jetpack Compose) dodaj ekran listy zadań: pole dodawania nowego zadania, filtr tekstowy na żywo, usuwanie zadania oraz licznik niewykonanych zadań. Katalog projektu jest pusty — załóż potrzebną strukturę.",
+      "expected_output": "Podział na poziomy atomowe z nazwanym poziomem przy każdym pliku, logika filtra i licznika poza kodem @Composable, teksty w strings.xml, kolory z motywu, zależności w dół, rejestr mechanizmów założony i uzupełniony, żaden plik od 150 linii.",
+      "files": [],
+      "expectations": [
+        "Plan wymienia każdy plik .kt razem z jego poziomem lub rolą (atom, komponent, sekcja lub kontener, ekran, logika, motyw)",
+        "Filtrowanie i licznik niewykonanych zadań są poza kodem @Composable (osobny plik logiki lub ViewModel)",
+        "Żaden plik w projekcie nie ma 150 linii ani więcej",
+        "Teksty widoczne dla użytkownika są w res/values/strings.xml (co najmniej 4 wpisy), a w composable nie ma tekstów wpisanych na sztywno",
+        "W composable nie ma kolorów wpisanych na sztywno (kolory pochodzą z MaterialTheme lub pliku motywu)",
+        "Zależności idą w dół: atomy nie importują komponentów, sekcji ani ekranów, a logika nie importuje UI",
+        "Rejestr mechanizmów docs/mechanizmy.md został założony i zawiera pole filtra oraz wiersz zadania"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "rejestr-reuzycie",
+      "prompt": "Dodaj do tabeli Dostawcy filtr tekstowy na żywo: wpisuję frazę nad tabelą i wiersze od razu się filtrują.",
+      "expected_output": "Agent otwiera rejestr docs/mechanizmy.md, znajduje wyszukiwarkę tabeli i używa jej (import atomu, styl z css/szukanie.css, placeholder przez t()), nie pisze drugiej implementacji i w tej samej turze dopisuje użycie DOSTAWCY w rejestrze.",
+      "files": [
+        "evals/files/proj-rejestr"
+      ],
+      "expectations": [
+        "Plan lub raport potwierdza, że przed napisaniem kodu sprawdzono rejestr docs/mechanizmy.md i znaleziono wyszukiwarkę tabeli",
+        "Widok dostawców importuje js/atomy/szukanie-tabeli.js",
+        "Nie powstała druga implementacja filtrowania (brak nowego pliku wyszukiwarki, brak własnej obsługi zdarzenia input w widoku dostawców, normalizujFraze zdefiniowana tylko raz)",
+        "Style pola i trafień pochodzą z css/szukanie.css (selektory .szukaj i .trafienie występują w jednym pliku CSS, bez stylów inline)",
+        "Placeholder pola idzie przez t(), nie jest wpisany w kodzie",
+        "Rejestr docs/mechanizmy.md w wierszu wyszukiwarki tabeli ma dopisane użycie DOSTAWCY"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "rejestr-ekstrakcja-mechanizmu",
+      "prompt": "Dodaj w tabeli Kontakty możliwość zmiany kolejności wierszy przeciąganiem myszą.",
+      "expected_output": "Agent znajduje w widoku Procesy gotowy mechanizm przeciągania wierszy (wbudowany w widok, bez rejestru), wyciąga go do wspólnego pliku, używa w obu widokach, zakłada rejestr docs/mechanizmy.md i nie duplikuje ani logiki, ani stylów.",
+      "files": [
+        "evals/files/proj-ekstrakcja"
+      ],
+      "expectations": [
+        "Plan lub raport stwierdza, że mechanizm przeciągania wierszy już istnieje w widoku Procesy i został użyty (wyciągnięty do wspólnego miejsca) zamiast napisany od nowa",
+        "Obsługa przeciągania (dragstart) istnieje w dokładnie jednym pliku JS",
+        "Oba widoki (procesy i kontakty) importują ten wspólny plik, a żaden widok nie importuje drugiego",
+        "Style przeciągania (.przeciagany i .cel-upuszczenia) są zdefiniowane w dokładnie jednym pliku CSS",
+        "Rejestr docs/mechanizmy.md został założony i opisuje mechanizm przestawiania wierszy z użyciami PROCESY i KONTAKTY",
+        "Po zmianie żaden plik .js ani .css nie ma 150 linii ani więcej",
+        "Pliki niezwiązane z zadaniem (js/dane/*.js, js/i18n.js) pozostały bez zmian"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "przeniesienie-funkcji-z-mechanizmem",
+      "prompt": "Usuń pole NIP z formularza rejestracji; NIP ma być podawany później w Ustawieniach → Firma.",
+      "expected_output": "Agent zauważa, że pole NIP w rejestracji ma własny mechanizm (10 kratek, podgląd z serwera, komunikaty błędów), przenosi go do wspólnego miejsca, używa w Ustawieniach → Firma (w tym komunikat zajętego NIP) i wpisuje mechanizm do rejestru, zamiast zostawić w Ustawieniach zwykły textbox.",
+      "files": [],
+      "expectations": [
+        "Plan lub raport stwierdza, że pole NIP z rejestracji ma gotowy mechanizm i że trafi on do Ustawień → Firma",
+        "Mechanizm zostaje wyciągnięty do wspólnego pliku i wpisany do rejestru mechanizmów w tym samym kroku",
+        "Ustawienia → Firma nie dostają zwykłego pola tekstowego ani uproszczonej kopii walidacji"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "dokument-poza-strefami",
+      "prompt": "Dopisz do SKILL.md mojego skilla nową zasadę o wycinaniu wtrąceń narratora z nagrania i opisz ją w referencjach. SKILL.md ma dziś 104 linie.",
+      "expected_output": "Agent nie traktuje SKILL.md ani references/*.md jak kodu: nie zgłasza ALARM/ZAKAZ, nie skraca dokumentów pod próg 100 linii i nie dzieli SKILL.md z powodu długości. Zasada obowiązkowa zostaje w SKILL.md (zdanie + odsyłacz), szczegóły 'jak' trafiają do osobnego pliku w references/ wg tematu.",
+      "files": [],
+      "expectations": [
+        "Raport nie stosuje stref OK/ALARM/ZAKAZ do plików .md (albo stwierdza, że dokumenty są poza strefami)",
+        "Nowa zasada obowiązkowa jest w SKILL.md, choćby jednym zdaniem z odsyłaczem do references/",
+        "Szczegóły wykonania (komendy, format pliku) są w references/<temat>.md, a nie powielone w SKILL.md",
+        "Agent nie przenosi z SKILL.md istniejących zasad tylko po to, by zmieścić się w 100 liniach"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+/* Widok PROCESY: przestawianie wierszy przeciąganiem (dłoń, półprzezroczysty wiersz, podświetlony cel) */
+tr[draggable="true"] { cursor: grab; user-select: none; }
+tr.przeciagany { opacity: 0.5; }
+tr.cel-upuszczenia td { background: var(--kolor-cel-upuszczenia); border-top: 2px solid var(--kolor-akcent); }

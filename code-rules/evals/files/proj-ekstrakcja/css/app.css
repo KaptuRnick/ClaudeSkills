@@ -1,0 +1,16 @@
+:root {
+  --kolor-tlo: #ffffff;
+  --kolor-tekst: #1b1f24;
+  --kolor-obramowanie: #d0d7de;
+  --kolor-naglowek: #f3f4f6;
+  --kolor-akcent: #0969da;
+  --kolor-cel-upuszczenia: #fff3bf;
+  --odstep-komorki: 8px;
+}
+
+body { margin: 0; padding: var(--odstep-komorki); font: 14px/1.4 system-ui, sans-serif; color: var(--kolor-tekst); background: var(--kolor-tlo); }
+section { margin-bottom: 24px; }
+table.tabela { border-collapse: collapse; width: 100%; }
+.tabela th, .tabela td { border: 1px solid var(--kolor-obramowanie); padding: var(--odstep-komorki); text-align: left; }
+.tabela th { background: var(--kolor-naglowek); }
+.tabela td.liczba, .tabela th.liczba { text-align: right; }
