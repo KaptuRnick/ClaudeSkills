@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { strona, tresc, wczytaj } from '../scripts/instrukcje.mjs';
+import { dlaProjektu } from '../scripts/instrukcje-zrodla.mjs';
+
+test('wspólna instrukcja tylko w projekcie z pola projekt (0210)', () => {
+  const i = wczytaj('w/stripe.md', MD.replace('Ideo Studio', 'Sklep ideo.studio, Pythio'));
+  assert.ok(dlaProjektu(i, ['Sklep', 'sklep  IDEO.studio']));
+  assert.ok(dlaProjektu(i, ['pythio']));
+  assert.ok(!dlaProjektu(i, ['Marka osobista', 'Marka osobista', '']));
+  assert.ok(!dlaProjektu(wczytaj('x.md', '---\nstan: czeka\n---\n# Bez projektu'), ['', 'Sklep']), 'bez pola projekt: nigdzie');
+});
 
 const MD = `---
 stan: czeka

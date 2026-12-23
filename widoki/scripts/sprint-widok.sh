@@ -32,8 +32,10 @@ TABS+=(--tab "Backlog=docs/html/backlog/backlog.html")
 P="$(ls -t docs/html/plans/*.html 2>/dev/null | head -10 | paste -sd, -)"; [ -n "$P" ] && TABS+=(--tab "Plan=$P")
 R="$(ls -t docs/html/reports/*.html 2>/dev/null | head -1)"; [ -n "$R" ] && TABS+=(--tab "Sesja=$R")
 # „Instrukcje” (Andrzej 2026-12-17): kroki dla Andrzeja z Instrukcje/ projektu i wspólnego ~/Projekty/Instrukcje/ (instrukcje.mjs);
-# żadnego pliku = bez zakładki.
-if "$NODE" "$S/scripts/instrukcje.mjs" docs/html/sessions/zakladka-Instrukcje.html Instrukcje "$HOME/Projekty/Instrukcje" >/dev/null; then :
+# ze wspólnego tylko te z polem projekt: równym nazwie projektu, folderu albo Widoków online (0210, 2026-12-23). Żadnego pliku = bez zakładki.
+ON="$(sed -n 's/^nazwa=//p' .widoki-online 2>/dev/null | head -1)"
+if "$NODE" "$S/scripts/instrukcje.mjs" docs/html/sessions/zakladka-Instrukcje.html Instrukcje --wspolny "$HOME/Projekty/Instrukcje" \
+  --projekt "$PROJ" --projekt "$(basename "$PWD")" --projekt "$ON" >/dev/null; then :
 elif [ $? -eq 3 ]; then rm -f docs/html/sessions/zakladka-Instrukcje.html; else echo "UWAGA: zakładka Instrukcje nie powstała"; fi
 # Dodatkowe zakładki projektu: docs/html/sessions/zakladka-<Nazwa>.html (np. przegląd przewodnika ze zrzutami, karty jak „Do sprawdzenia”).
 for f in docs/html/sessions/zakladka-*.html; do [ -f "$f" ] && { n="$(basename "$f" .html)"; TABS+=(--tab "${n#zakladka-}=$f"); }; done

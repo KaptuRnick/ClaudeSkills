@@ -4,10 +4,12 @@
 // ~/Projekty/Instrukcje/). Plik z blokiem `---\nstan: czeka\nprojekt: …\n---` czeka na Andrzeja: każdy krok „1. …” do odhaczenia
 // (pamięta przeglądarka), na końcu „Gotowe” i „Uwagi / problem”, wysyłane paskiem „Wyślij wszystko”. `stan: gotowe` albo plik bez
 // bloku = zwinięte „Zrobione”. Gdy coś czeka, zakładka świeci na czerwono (meta widoki-uwaga).
-// Użycie: node instrukcje.mjs <out.html> <folder>... ; kod 3 = żadnego pliku, zakładki nie ma.
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+// Użycie: node instrukcje.mjs <out.html> <folder>... [--wspolny <folder>] [--projekt <nazwa>]... ; kod 3 = żadnego pliku, zakładki nie ma.
+// Wspólny folder: tylko instrukcje tego projektu (instrukcje-zrodla.mjs).
+import { writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { STYL } from './sprawdzenie-styl.mjs';
+import { zbierz } from './instrukcje-zrodla.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -85,10 +87,9 @@ ${zrobione.length ? `<details class="ins-zrobione"><summary>Zrobione: ${zrobione
 }
 
 if (process.argv[1]?.endsWith('/instrukcje.mjs')) {
-  const [out, ...foldery] = process.argv.slice(2);
-  if (!out) { console.error('Użycie: instrukcje.mjs <out.html> <folder>...'); process.exit(2); }
-  const lista = foldery.filter(existsSync).flatMap((f) => readdirSync(f).filter((p) => p.endsWith('.md')).sort()
-    .map((p) => wczytaj(join(f, p), readFileSync(join(f, p), 'utf8'))));
+  const [out, ...arg] = process.argv.slice(2);
+  if (!out) { console.error('Użycie: instrukcje.mjs <out.html> <folder>... [--wspolny <folder>] [--projekt <nazwa>]...'); process.exit(2); }
+  const lista = zbierz(arg, wczytaj);
   if (!lista.length) process.exit(3);
   writeFileSync(out, strona(lista));
   console.log(`OK ${out}: czeka ${lista.filter((i) => i.stan === 'czeka').length}, zrobione ${lista.filter((i) => i.stan !== 'czeka').length}`);
