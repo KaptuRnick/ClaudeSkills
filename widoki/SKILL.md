@@ -43,6 +43,11 @@ Każda strona ma na dole **jeden** przycisk „Wyślij wszystko”. Wysyła zmie
 - Punkt `do-sprawdzenia.json` z `"w_pracy": "powód"`: bez karty.
 - Zamiast nich pod paskiem zakładek jedna lekka linia „W pracy, pokażę, gdy gotowe: …”. Wycina strona sesji (`sesja.mjs` → `scripts/w-pracy.mjs`), więc kopia online też tego nie dostaje. Generator, który wie wcześniej (Studio animacji: `Widok/w-pracy.yaml`), w ogóle tego nie buduje. Test: `tests/w-pracy.test.mjs`.
 
+## Akceptacja przed wdrożeniem (Andrzej 2026-12-23, Głosówka 0212, wszystkie projekty)
+- Nic nie idzie do wdrożenia przed akceptacją Andrzeja (w sprincie: produkcja tylko po GO; w animacji: film i eksport po akceptacji).
+- Gdy Andrzej zaakceptował wersję finalną albo wdrożoną, jej składniki bez osobnej akceptacji akceptują się automatycznie, z adnotacją skąd, i znikają z „do akceptacji” (nie czekają w Widokach na coś, co już działa).
+- Akceptacja to tylko zapis: nie uruchamia ponownego robienia, renderu ani wdrożenia rzeczy już wdrożonych.
+
 ## Widoki
 ### Backlog (etap 1, gotowy)
 ```bash
