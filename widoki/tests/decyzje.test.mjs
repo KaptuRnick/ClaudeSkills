@@ -19,6 +19,13 @@ test('karta: skutek, ostrzeżenie, uzasadnienie, jedna rekomendacja, nic zaznacz
   assert.equal(powodUwagi(h, 'decyzje.html', []), 'decyzje do podjęcia');
   assert.equal(powodUwagi(strona([]), 'decyzje.html', []), null);
 });
+test('grupy opcji: nagłówek z liczbą, zwinięta bez rekomendacji, numeracja po całej liście', () => {
+  const G = { id: 'P2', pytanie: 'Nazwa?', opcje: [{ tekst: 'A', grupa: 'Pierwsza' }, { tekst: 'B', grupa: 'Druga' }, { tekst: 'C', grupa: 'Druga' }], rekomendacja: 0, zwiniete: ['Pierwsza', 'Druga'] };
+  const h = strona([G]);
+  assert.ok(h.includes('<details class="grupa-op" open><summary>Pierwsza <span class="ile">(1)</span>'), 'grupa z rekomendacją otwarta');
+  assert.ok(h.includes('<details class="grupa-op"><summary>Druga <span class="ile">(2)</span>'), 'zwinięta');
+  assert.ok(h.includes('value="3" data-tekst="C"'));
+});
 test('ta sama decyzja z dwóch źródeł stoi raz, wygrywa decyzje.json', () => {
   assert.deepEqual(zbierz([[{ id: 'D1', pytanie: 'a' }], [{ id: 'D1', pytanie: 'b' }, { id: 'D2', pytanie: 'c' }]]).map((d) => d.pytanie), ['a', 'c']);
 });
