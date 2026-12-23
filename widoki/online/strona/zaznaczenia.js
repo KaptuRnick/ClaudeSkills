@@ -17,14 +17,17 @@
     try { localStorage.setItem(KLUCZ, JSON.stringify(stan)); } catch { /* bez pamięci działa dalej */ }
   };
 
+  // Przywrócony wpis to wpis Andrzeja: pasek „Wyślij wszystko” liczy go jak ruszony ręką (2026-12-23: wklejony adres wracał po ponownym otwarciu
+  // aplikacji, ale wysyłka mówiła „Nic nowego do wysłania”, bo pasek pomija zdarzenia skryptów).
+  const przywrocone = (typ) => Object.assign(new Event(typ, { bubbles: true }), { widokiPrzywrocone: true });
   const stan = wez();
   for (const p of document.querySelectorAll(POLA)) {
     const k = klucz(p);
-    if (k && k in stan && p.checked !== stan[k]) { p.checked = stan[k]; p.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (k && k in stan && p.checked !== stan[k]) { p.checked = stan[k]; p.dispatchEvent(przywrocone('change')); }
   }
   for (const p of document.querySelectorAll(TEKSTY)) {
     const k = klucz(p);
-    if (k && typeof stan[k] === 'string' && p.value !== stan[k]) { p.value = stan[k]; p.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (k && typeof stan[k] === 'string' && p.value !== stan[k]) { p.value = stan[k]; p.dispatchEvent(przywrocone('input')); }
   }
   zapisz();   // także to, co pasek „Wyślij wszystko” przywrócił po przeładowaniu tej samej karty przeglądarki
   document.addEventListener('change', (e) => { if (e.target.matches?.(POLA)) zapisz(); });

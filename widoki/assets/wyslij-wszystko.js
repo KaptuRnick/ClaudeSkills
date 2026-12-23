@@ -12,7 +12,8 @@
   const czysty = (t) => (t ?? '').replace(/\s+/g, ' ').trim();
   const id = (el) => (el?.id ?? '').replace(/^w\d+-/, '');   // przedrostek strony sesji zależy od kolejności zakładek
 
-  // Zmiana = pole ruszone ręką użytkownika i inne niż na starcie (albo przy ostatniej wysyłce). Pól wypełnianych skryptem to nie łapie.
+  // Zmiana = pole ruszone ręką użytkownika i inne niż na starcie (albo przy ostatniej wysyłce). Pól wypełnianych skryptem to nie łapie, poza wpisami
+  // Andrzeja przywróconymi po ponownym otwarciu aplikacji (zdarzenie z widokiPrzywrocone; 2026-12-23: tekst wracał do pola, ale „Nic nowego do wysłania”).
   const start = new Map(), ruszone = new Set();
   const wszystkie = () => [...document.querySelectorAll(POLA)].filter(nasze);
   wszystkie().forEach((p) => start.set(p, stan(p)));
@@ -61,7 +62,7 @@
     status.textContent = n ? 'Do wysłania: ' + ile(n) + ' i komentarze z Lavisha.' : 'Wybory, zmienione teksty i komentarze z Lavisha wyślesz jednym przyciskiem.'; };
   document.addEventListener('focusin', (e) => { if (nasze(e.target) && !ruszone.has(e.target)) start.set(e.target, stan(e.target)); });
   for (const z of ['input', 'change']) document.addEventListener(z, (e) => {
-    const p = e.target.closest?.(POLA); if (!e.isTrusted || !nasze(p)) return;
+    const p = e.target.closest?.(POLA); if (!(e.isTrusted || e.widokiPrzywrocone) || !nasze(p)) return;   // przywrócone: zaznaczenia.js kopii online
     if (p.type === 'radio') document.querySelectorAll('input[type=radio]').forEach((r) => { if (r.name === p.name && widokPola(r) === widokPola(p)) ruszone.add(r); });
     ruszone.add(p); zapamietaj(); licznik(); });
   const n0 = przywroc(); licznik();

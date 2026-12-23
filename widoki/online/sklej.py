@@ -17,6 +17,17 @@ APLIKACJA = TU / 'serwer' / 'web' / 'aplikacja'
 SKRYPTY = ((TU / 'strona', 'wysylka.js'), (TU / 'strona', 'komentarze.js'), (TU / 'strona', 'zaznaczenia.js'), (TU / 'strona', 'ukrywanie.js'), (APLIKACJA, 'aktualizacja.js'),
            (APLIKACJA, 'instalacja.js'), (APLIKACJA, 'mail-klucz.js'), (APLIKACJA, 'mail-dane.js'), (APLIKACJA, 'pasek.js'))
 BAZA = '/widoki/'
+# Pasek „Wyślij wszystko” wpieczony w stronę przy jej budowie: przy wysyłce podmieniamy go na bieżący (ten sam format co PASEK w scripts/pasek.mjs),
+# żeby poprawka paska (np. 2026-12-23: wpisy przywrócone po ponownym otwarciu aplikacji) trafiała online bez przebudowy strony w projekcie.
+ASSETS = TU.parent / 'assets'
+OD, DO = '<!-- widoki:pasek -->', '<!-- /widoki:pasek -->'
+
+
+def biezacy_pasek(s: str) -> str:
+    if OD not in s:
+        return s
+    blok = f"{OD}\n{(ASSETS / 'wyslij-wszystko.html').read_text(encoding='utf-8')}<script>\n{(ASSETS / 'wyslij-wszystko.js').read_text(encoding='utf-8')}</script>\n{DO}\n"
+    return re.sub(re.escape(OD) + r'[\s\S]*?' + re.escape(DO) + r'\n?', lambda _: blok, s)
 
 
 def liczba(s: str) -> int:
@@ -29,7 +40,7 @@ def liczba(s: str) -> int:
 def main():
     korzen, etap = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2])
     d = konfig.czytaj(korzen)
-    s = d['strona'].read_text(encoding='utf-8')
+    s = biezacy_pasek(d['strona'].read_text(encoding='utf-8'))
     czytaj = lambda kat, n: (kat / n).read_text(encoding='utf-8')
     zmienne = {'widokiProjekt': d['skrot'], 'widokiNazwa': d['nazwa'], 'widokiBaza': BAZA}
     glowa = ('<script>' + ''.join(f'window.{k}={json.dumps(v, ensure_ascii=False)};' for k, v in zmienne.items()) + '</script>'
