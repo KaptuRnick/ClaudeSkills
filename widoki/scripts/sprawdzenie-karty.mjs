@@ -45,11 +45,12 @@ export function kartyHtml(lista, kat) {
   // Punkt z opisem zmiany (`zmiana`), a bez `wynik`, to zmiana ukryta także bez flagi `ukryta` (2026-12-03: karta z pustym
   // „Ma być:” była bez sensu). Karta bez żadnego opisu dostaje czerwone ostrzeżenie, a generator wypisuje je na stderr.
   const ukryta = (p) => p.ukryta || (p.zmiana && !p.wynik);
-  const bezOpisu = (lista.punkty ?? []).filter((p) => (ukryta(p) ? !(p.zmiana || p.jak || p.regula) : !p.wynik)).map((p) => p.nr);
+  const bezOpisu = (lista.punkty ?? []).filter((p) => !p.w_pracy && (ukryta(p) ? !(p.zmiana || p.jak || p.regula) : !p.wynik)).map((p) => p.nr);
   if (bezOpisu.length) console.error(`widoki: punkty bez opisu (dodaj "wynik", a dla ukrytej "zmiana", "jak", "regula"): ${bezOpisu.join(', ')}`);
-  const bezLinku = (lista.punkty ?? []).filter((p) => ukryta(p) && !p.gdzie).map((p) => p.nr);
+  const bezLinku = (lista.punkty ?? []).filter((p) => !p.w_pracy && ukryta(p) && !p.gdzie).map((p) => p.nr);
   if (bezLinku.length) console.error(`widoki: ukryte bez "gdzie" (adres na teście, pod którym widać skutek): ${bezLinku.join(', ')}`);
   const karty = (lista.punkty ?? []).map((p) => {
+    if (p.w_pracy) return `<i data-w-pracy="${esc(`punkt ${p.nr}: ${p.w_pracy}`)}"></i>`;   // w pracy: bez karty, strona sesji wycina (w-pracy.mjs)
     const k = ukryta(p) ? kartaUkryta(p, lista.adres) : kartaUi(p, kat);
     return bezOpisu.includes(p.nr) ? k.replace('</header>', '</header><p class="brak-opisu">Brak opisu, co ma być: punkt do uzupełnienia przez agenta.</p>') : k;
   }).join('\n');

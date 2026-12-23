@@ -11,6 +11,7 @@ import { bezPaska, bezPrzywracania, zPaskiem } from './pasek.mjs';
 import { etykietaPlanu } from './sesja-plany.mjs';
 import { uwagaWidoku, STYL_UWAGI, SKRYPT_UWAGI } from './sesja-uwaga.mjs';
 import { skladajWidok, SKRYPT_ZAKRESU } from './sesja-widok.mjs';
+import { bezWPracy, widokWPracy, liniaWPracy, STYL_W_PRACY } from './w-pracy.mjs';
 
 const args = process.argv.slice(2);
 const tabs = []; let title = 'Sesja';
@@ -22,9 +23,10 @@ const [out] = args;
 if (!out || !tabs.length) { console.error('Użycie: sesja.mjs <out.html> --tab "Nazwa=plik.html" … [--title T]'); process.exit(2); }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-let k = 0;
+let k = 0; const wPracy = [];   // rzeczy w pracy nie trafiają na stronę, zostaje jedna linia (w-pracy.mjs, Andrzej 0209/0210)
 const zakladki = tabs.map(([n, f]) => {
-  const pliki = f.split(',').filter(Boolean).map((plik) => ({ plik, html: bezPaska(readFileSync(plik, 'utf8')) }));
+  const pliki = f.split(',').filter(Boolean).map((plik) => ({ plik, html: bezPaska(readFileSync(plik, 'utf8')) }))
+    .filter((p) => { const w = widokWPracy(p.html); if (w) wPracy.push(w); return !w; }).map((p) => { const b = bezWPracy(p.html); wPracy.push(...b.opisy); return { ...p, html: b.html }; });
   const widoki = pliki.map(({ plik, html }) => {
     const uwaga = uwagaWidoku(html, plik, pliki);
     return { uwaga, etykieta: `${uwaga ? `● (${uwaga.liczba}) ` : ''}${etykietaPlanu(html, plik)}`, ...skladajWidok(html, k++) };
@@ -32,7 +34,7 @@ const zakladki = tabs.map(([n, f]) => {
   const czeka = widoki.filter((w) => w.uwaga);
   // Na starcie widać pierwszy widok, który czeka: czerwona zakładka nie może pokazywać czegoś zatwierdzonego (2026-12-17).
   return { n, widoki, start: Math.max(0, widoki.findIndex((w) => w.uwaga)), liczba: czeka.reduce((a, w) => a + w.uwaga.liczba, 0), powody: [...new Set(czeka.map((w) => w.uwaga.powod))] };
-});
+}).filter((z) => z.widoki.length);
 const panels = zakladki.flatMap((z) => z.widoki);
 const glowa = [...new Set(panels.flatMap((p) => p.glowa.split('\n')).filter(Boolean))].join('\n');
 const widok = (p, i, ukryty) => `<div data-widok="${i}"${p.uwaga ? ` data-liczba="${p.uwaga.liczba}"` : ''}${p.klasa ? ` class="${esc(p.klasa)}"` : ''}${ukryty ? ' hidden' : ''}>\n${p.body}\n</div>`;
@@ -54,6 +56,7 @@ nav.sesja-zakladki button{font:inherit;font-size:14px;color:#cfcac0;background:n
 nav.sesja-zakladki button:hover{background:#2b2a27}
 nav.sesja-zakladki button[aria-selected=true]{background:#D97757;color:#fff;font-weight:600}
 ${STYL_UWAGI}
+${STYL_W_PRACY}
 section[data-zakladka]{display:block;min-height:calc(100vh - 48px)}
 section[data-zakladka][hidden],div[data-widok][hidden]{display:none!important}
 .sesja-wybor{position:sticky;top:48px;z-index:999;padding:8px 14px;background:#2b2a27;font:14px system-ui,sans-serif}
@@ -68,6 +71,7 @@ ${stylKomentarzy(dirname(resolve(out)))}
 </style>
 </head><body>
 <nav class="sesja-zakladki" role="tablist"><b>${esc(title)}</b>${zakladki.map((z, i) => `<button role="tab" data-i="${i}" data-n="${esc(z.n)}" aria-selected="false"${z.liczba ? ` class="uwaga" title="${esc(z.powody.join(', '))}"` : ''}>${esc(z.n)}${z.liczba ? ` (${z.liczba})` : ''}</button>`).join('')}</nav>
+${liniaWPracy(wPracy)}
 ${tresc}
 <script>
 ${SKRYPT_ZAKRESU}

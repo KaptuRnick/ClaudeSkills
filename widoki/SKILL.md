@@ -36,6 +36,13 @@ Każda strona ma na dole **jeden** przycisk „Wyślij wszystko”. Wysyła zmie
 - **Odbiór:** rozlicz każdą linię obu tagów: wpisz do źródła (.md), przebuduj widok, potwierdź przez `poll --agent-reply`. Bez Lavisha ta sama treść trafia do schowka i Andrzej wkleja ją w czat.
 - Pliki: `assets/wyslij-wszystko.html` (wygląd), `assets/wyslij-wszystko.js` (zachowanie), `scripts/pasek.mjs`; test: `node --test tests/pasek.test.mjs`.
 
+## W Widokach tylko to, co gotowe do pokazania (Andrzej 2026-12-23, Głosówka 0209 i 0210, twarda zasada)
+„Ta zasada, żeby pokazywać wyłącznie rzeczy, które są gotowe do zaprezentowania mi, powinna dotyczyć dosłownie wszystkiego, co trafia do widoków.” Rzecz w pracy albo w poprawce (znana lista poprawek, nowa zasada jeszcze nie wdrożona) nie trafia na stronę: nie zabiera czasu i nie obciąża urządzenia (odtwarzacze, animacje z kodu), nie liczy się do czerwonych zakładek. Gdy poprawka stoi, zdejmij znacznik i przerysuj widok.
+- `<meta name="widoki-w-pracy" content="powód">` w widoku: cały widok pominięty, zakładka bez widoków znika.
+- `data-w-pracy="powód"` na elemencie: element wycięty z widoku razem z treścią.
+- Punkt `do-sprawdzenia.json` z `"w_pracy": "powód"`: bez karty.
+- Zamiast nich pod paskiem zakładek jedna lekka linia „W pracy, pokażę, gdy gotowe: …”. Wycina strona sesji (`sesja.mjs` → `scripts/w-pracy.mjs`), więc kopia online też tego nie dostaje. Generator, który wie wcześniej (Studio animacji: `Widok/w-pracy.yaml`), w ogóle tego nie buduje. Test: `tests/w-pracy.test.mjs`.
+
 ## Widoki
 ### Backlog (etap 1, gotowy)
 ```bash
