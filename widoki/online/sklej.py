@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Składa kopię online strony projektu: <etap>/strona.html (strona + skrypty kopii online) i <etap>/meta.json
-{nazwa, liczba, kiedy}. Użycie: sklej.py <korzeń projektu> <etap>. Drukuje dla wyslij.sh: SKROT=… i ZASOBY=… .
+{nazwa, liczba, kiedy, sprawy} (sprawy: sprawy.py). Użycie: sklej.py <korzeń projektu> <etap>. Drukuje dla wyslij.sh: SKROT=… i ZASOBY=… .
 Liczba spraw czekających: WIDOKI_LICZBA albo suma „(N)” z wyróżnionych zakładek strony sesji (sesja.mjs)."""
 import datetime
 import json
@@ -10,6 +10,7 @@ import re
 import sys
 
 import konfig
+import sprawy
 
 TU = pathlib.Path(__file__).resolve().parent
 # Skrypty strony projektu: (katalog, plik). Wspólne z zakładkami Mail i Pliki leżą w serwer/web/aplikacja/ (tam też podawane jako pliki).
@@ -52,7 +53,9 @@ def main():
     i = s.rindex('</body>') if '</body>' in s else len(s)
     etap.mkdir(parents=True, exist_ok=True)
     (etap / 'strona.html').write_text(s[:i] + skrypty + s[i:], encoding='utf-8')
-    meta = {'nazwa': d['nazwa'], 'liczba': liczba(s), 'kiedy': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}
+    n = liczba(s)
+    meta = {'nazwa': d['nazwa'], 'liczba': n, 'kiedy': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+            'sprawy': sprawy.z_czasem(d['skrot'], sprawy.ze_strony(s, n))}
     (etap / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
     konfig.zarejestruj(d)
     print(f'SKROT={d["skrot"]}')

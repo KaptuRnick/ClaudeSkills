@@ -57,15 +57,20 @@ self.addEventListener('message', (e) => {
   }).catch(() => { /* bez sieci: następne sprawdzenie */ }));
 });
 
-// Powiadomienia czujki poczty (~/Projekty/czujka-poczty) dla zakładki Mail; stuknięcie otwiera /widoki/mail/.
+// Powiadomienia: czujka poczty (~/Projekty/czujka-poczty, zakładka Mail) i Wieża (sprawy w Widokach, online/push.sh). Stuknięcie
+// otwiera adres z powiadomienia, o ile leży w zasięgu aplikacji; bez niego /widoki/mail/. Ten sam tag zastępuje poprzednie i dzwoni od nowa.
+const celPowiadomienia = (adres) => {
+  try { const u = new URL(adres, self.location); return u.origin === self.location.origin && u.pathname.startsWith(ZASIEG) ? u.href : null; } catch { return null; }
+};
 self.addEventListener('push', (e) => {
-  const { tytul, tresc, tag } = e.data.json();
-  e.waitUntil(self.registration.showNotification(tytul, { body: tresc, tag, icon: `${ZASIEG}ikony/ikona-192.png`, lang: 'pl' }));
+  const { tytul, tresc, tag, adres } = e.data.json();
+  const data = { adres: (adres && celPowiadomienia(adres)) || `${ZASIEG}mail/` };
+  e.waitUntil(self.registration.showNotification(tytul, { body: tresc, tag, renotify: Boolean(tag), data, icon: `${ZASIEG}ikony/ikona-192.png`, lang: 'pl' }));
 });
 
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
-  const adres = `${ZASIEG}mail/`;
+  const adres = e.notification.data?.adres ?? `${ZASIEG}mail/`;
   e.waitUntil(self.clients.matchAll({ type: 'window' }).then(async ([okno]) => {
     if (!okno) return self.clients.openWindow(adres);
     await okno.focus();
